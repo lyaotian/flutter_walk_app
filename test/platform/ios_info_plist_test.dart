@@ -26,6 +26,15 @@ void main() {
     );
   });
 
+  test('声明支持实时活动（灵动岛 / 锁屏）', () {
+    expect(
+      RegExp(
+        r'<key>NSSupportsLiveActivities</key>\s*<true/>',
+      ).hasMatch(plist),
+      isTrue,
+    );
+  });
+
   test('后台模式里有 location', () {
     final m = RegExp(
       r'<key>UIBackgroundModes</key>\s*<array>(.*?)</array>',

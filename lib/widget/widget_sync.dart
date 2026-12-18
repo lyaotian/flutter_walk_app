@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../data/repo/repositories.dart';
+import '../live_activity/live_activity_bridge.dart';
 import 'widget_bridge.dart';
 import 'widget_models.dart';
 import 'widget_push_policy.dart';
 
-/// 把「今日概览」和「实时记录状态」同步给桌面小组件。
+/// 把「今日概览」和「实时记录状态」同步给桌面小组件，以及 iOS 的灵动岛 / 锁屏实时活动
+/// （[liveActivity]）。两边用同一份快照、同一套节流，互不影响：一边推送失败不耽误另一边。
 ///
 /// - [refreshIdle]：读数据库里今天的概览，并立即推送。App 启动、记录结束、删除记录、
 ///   清除数据之后调用；
@@ -19,6 +21,7 @@ class WalkWidgetSync {
     required this.bridge,
     required this.stats,
     required this.sessions,
+    this.liveActivity,
     DateTime Function()? clock,
     WalkWidgetPushPolicy? policy,
   }) : _clock = clock ?? DateTime.now,
@@ -29,6 +32,9 @@ class WalkWidgetSync {
   final WalkWidgetBridge bridge;
   final StatsRepository stats;
   final SessionRepository sessions;
+
+  /// iOS 实时活动。为 null 时不推
+  final WalkLiveActivityBridge? liveActivity;
   final DateTime Function() _clock;
   final WalkWidgetPushPolicy _policy;
 
@@ -69,10 +75,18 @@ class WalkWidgetSync {
   }
 
   Future<void> _pushNow() async {
+    final snapshot = buildWidgetSnapshot(_idle, _live);
     try {
-      await bridge.update(buildWidgetSnapshot(_idle, _live));
+      await bridge.update(snapshot);
     } catch (error) {
       debugPrint('推送桌面小组件失败：$error');
+    }
+    final live = liveActivity;
+    if (live == null) return;
+    try {
+      await live.update(snapshot);
+    } catch (error) {
+      debugPrint('推送实时活动失败：$error');
     }
   }
 }

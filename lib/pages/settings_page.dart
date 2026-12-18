@@ -6,10 +6,12 @@ import '../data/models.dart';
 import '../data/walk_data.dart';
 import '../domain/calories.dart';
 import '../domain/profile_form.dart';
+import '../location/battery_optimization.dart';
 import '../location/location_permission.dart';
 import '../location/notification_permission.dart';
 import '../location/sampling_mode_settings.dart';
 import '../ui/components/components.dart';
+import 'onboarding_page.dart';
 import 'profile_edit_dialog.dart';
 import 'sampling_mode_sheet.dart';
 
@@ -31,6 +33,7 @@ class SettingsPage extends StatefulWidget {
     required this.locations,
     required this.samplingMode,
     required this.onDataChanged,
+    this.battery,
   });
 
   final WalkData data;
@@ -40,6 +43,9 @@ class SettingsPage extends StatefulWidget {
 
   /// 清除记录后通知其他页面重新读取数据库
   final VoidCallback onDataChanged;
+
+  /// Android 电池优化。为 null 或查不到时不显示这一行
+  final WalkBatteryOptimization? battery;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -54,6 +60,7 @@ class _SettingsPageState extends State<SettingsPage>
   Object? _error;
   WalkLocationStatus? _location;
   WalkNotificationStatus? _notification;
+  WalkBatteryStatus? _battery;
 
   @override
   void initState() {
@@ -118,6 +125,37 @@ class _SettingsPageState extends State<SettingsPage>
     } catch (error) {
       debugPrint('读取权限状态失败：$error');
     }
+    final battery = widget.battery;
+    if (battery != null) {
+      final status = await battery.check();
+      if (mounted) setState(() => _battery = status);
+    }
+  }
+
+  Future<void> _fixBattery() async {
+    final battery = widget.battery;
+    if (battery == null) return;
+    final status = await battery.request();
+    if (!mounted) return;
+    setState(() => _battery = status);
+    if (status == WalkBatteryStatus.unsupported) {
+      await battery.openSettings();
+    }
+  }
+
+  /// 重新走一遍首次引导。引导里可能改了体重，回来后重新读取。
+  Future<void> _openOnboarding() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (ctx) => OnboardingPage(
+          profile: widget.data.profile,
+          locations: widget.locations,
+          battery: widget.battery,
+          onDone: () => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+    if (mounted) await _load();
   }
 
   void _snack(String message) =>
@@ -423,6 +461,18 @@ class _SettingsPageState extends State<SettingsPage>
             canRequest: _notification == WalkNotificationStatus.denied,
             onFix: () => unawaited(_fixNotification()),
           ),
+          if (_battery == WalkBatteryStatus.unrestricted ||
+              _battery == WalkBatteryStatus.restricted)
+            _permissionTile(
+              icon: Icons.battery_charging_full,
+              title: '电池优化',
+              subtitle: _battery == WalkBatteryStatus.unrestricted
+                  ? '不受限制 · 锁屏后记录不容易被系统停掉'
+                  : '受系统省电限制，锁屏后记录可能被停掉',
+              granted: _battery == WalkBatteryStatus.unrestricted,
+              canRequest: true,
+              onFix: () => unawaited(_fixBattery()),
+            ),
           const WalkSettingsSection('数据采集'),
           WalkSettingsTile.navigate(
             icon: samplingModeIcon(widget.samplingMode.mode),
@@ -463,6 +513,13 @@ class _SettingsPageState extends State<SettingsPage>
                 height: 1.6,
               ),
             ),
+          ),
+          const WalkSettingsSection('帮助'),
+          WalkSettingsTile.navigate(
+            icon: Icons.help_outline,
+            title: '重新查看使用引导',
+            subtitle: '权限说明、体重和电池优化',
+            onTap: () => unawaited(_openOnboarding()),
           ),
         ],
       );

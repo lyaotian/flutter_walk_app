@@ -5,6 +5,7 @@ import 'dart:ui' show Size, VoidCallback;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_walk_app/data/walk_data.dart';
+import 'package:flutter_walk_app/location/battery_optimization.dart';
 import 'package:flutter_walk_app/location/location_permission.dart';
 import 'package:flutter_walk_app/location/notification_permission.dart';
 import 'package:flutter_walk_app/widget/widget_bridge.dart';
@@ -124,4 +125,34 @@ class FakeWidgetBridge implements WalkWidgetBridge {
 
   @override
   void dispose() => disposed++;
+}
+
+/// 假的电池优化：记录调用次数，请求后变成 [afterRequest]。
+class FakeBattery implements WalkBatteryOptimization {
+  FakeBattery({required this.status, this.afterRequest});
+
+  WalkBatteryStatus status;
+  final WalkBatteryStatus? afterRequest;
+  int checks = 0;
+  int requests = 0;
+  int settingsOpened = 0;
+
+  @override
+  Future<WalkBatteryStatus> check() async {
+    checks++;
+    return status;
+  }
+
+  @override
+  Future<WalkBatteryStatus> request() async {
+    requests++;
+    status = afterRequest ?? status;
+    return status;
+  }
+
+  @override
+  Future<bool> openSettings() async {
+    settingsOpened++;
+    return true;
+  }
 }

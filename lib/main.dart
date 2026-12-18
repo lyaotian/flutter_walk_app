@@ -17,11 +17,15 @@ import 'domain/formatters.dart';
 import 'domain/recording_session.dart';
 import 'domain/recovery.dart';
 import 'domain/time_zone_utils.dart';
+import 'live_activity/live_activity_bridge.dart';
+import 'location/battery_optimization.dart';
 import 'location/location_permission.dart';
 import 'location/notification_permission.dart';
 import 'location/walk_gps_tracker.dart';
 import 'location/sampling_mode_settings.dart';
+import 'onboarding/onboarding_settings.dart';
 import 'pages/history_page.dart';
+import 'pages/onboarding_page.dart';
 import 'pages/sampling_mode_sheet.dart';
 import 'pages/session_detail_page.dart';
 import 'pages/settings_page.dart';
@@ -45,7 +49,17 @@ Future<void> main() async {
     const SharedPreferencesSamplingStorage(),
   );
   await samplingMode.load();
-  runApp(WalkApp(data: WalkData.open(), samplingMode: samplingMode));
+  final onboarding = OnboardingSettings(
+    const SharedPreferencesOnboardingStorage(),
+  );
+  await onboarding.load();
+  runApp(
+    WalkApp(
+      data: WalkData.open(),
+      samplingMode: samplingMode,
+      onboarding: onboarding,
+    ),
+  );
 }
 
 class WalkApp extends StatelessWidget {
@@ -57,6 +71,9 @@ class WalkApp extends StatelessWidget {
     this.samplingMode,
     this.mapAdapterFactory = _defaultReplayMap,
     this.widgetBridge,
+    this.battery = const SystemWalkBatteryOptimization(),
+    this.onboarding,
+    this.liveActivity,
   });
 
   final WalkData data;
@@ -76,20 +93,48 @@ class WalkApp extends StatelessWidget {
   /// 和桌面小组件通信。不传时用真实的原生通道（没有原生实现的环境会自动忽略）。
   final WalkWidgetBridge? widgetBridge;
 
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: '步行记录',
-    debugShowCheckedModeBanner: false,
-    theme: buildWalkTheme(),
-    home: WalkHomePage(
-      data: data,
-      notifications: notifications,
-      locations: locations,
-      samplingMode: samplingMode,
-      mapAdapterFactory: mapAdapterFactory,
-      widgetBridge: widgetBridge,
-    ),
+  /// Android 电池优化白名单。测试时可以换成假的实现。
+  final WalkBatteryOptimization battery;
+
+  /// 首次引导是否完成。不传时不显示引导（测试用）。
+  final OnboardingSettings? onboarding;
+
+  /// iOS 灵动岛 / 锁屏实时活动。不传时用真实的原生通道（只在 iOS 上生效）。
+  final WalkLiveActivityBridge? liveActivity;
+
+  Widget _home() => WalkHomePage(
+    data: data,
+    notifications: notifications,
+    locations: locations,
+    samplingMode: samplingMode,
+    mapAdapterFactory: mapAdapterFactory,
+    widgetBridge: widgetBridge,
+    battery: battery,
+    liveActivity: liveActivity,
   );
+
+  @override
+  Widget build(BuildContext context) {
+    final gate = onboarding;
+    return MaterialApp(
+      title: '步行记录',
+      debugShowCheckedModeBanner: false,
+      theme: buildWalkTheme(),
+      home: gate == null
+          ? _home()
+          : ListenableBuilder(
+              listenable: gate,
+              builder: (context, _) => gate.completed
+                  ? _home()
+                  : OnboardingPage(
+                      profile: data.profile,
+                      locations: locations,
+                      battery: battery,
+                      onDone: () => unawaited(gate.markCompleted()),
+                    ),
+            ),
+    );
+  }
 }
 
 class WalkHomePage extends StatefulWidget {
@@ -101,6 +146,8 @@ class WalkHomePage extends StatefulWidget {
     required this.mapAdapterFactory,
     this.samplingMode,
     this.widgetBridge,
+    this.battery,
+    this.liveActivity,
   });
 
   final WalkData data;
@@ -109,6 +156,11 @@ class WalkHomePage extends StatefulWidget {
   final SamplingModeSettings? samplingMode;
   final WalkMapAdapterFactory mapAdapterFactory;
   final WalkWidgetBridge? widgetBridge;
+
+  /// 设置页显示电池优化状态用；为 null 时不显示
+  final WalkBatteryOptimization? battery;
+
+  final WalkLiveActivityBridge? liveActivity;
 
   @override
   State<WalkHomePage> createState() => _WalkHomePageState();
@@ -136,6 +188,7 @@ class _WalkHomePageState extends State<WalkHomePage> {
       bridge: _widgetBridge,
       stats: widget.data.stats,
       sessions: widget.data.sessions,
+      liveActivity: widget.liveActivity ?? MethodChannelWalkLiveActivityBridge(),
     );
     // 记录结束、删除、清除之后，今日概览要跟着变
     _revision.addListener(_onDataRevision);
@@ -162,6 +215,7 @@ class _WalkHomePageState extends State<WalkHomePage> {
           locations: widget.locations,
           samplingMode: _samplingMode,
           onDataChanged: _dataChanged,
+          battery: widget.battery,
         ),
       ),
     );
