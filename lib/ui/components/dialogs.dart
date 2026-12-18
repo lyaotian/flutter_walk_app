@@ -60,6 +60,81 @@ Future<bool?> showWalkDialog(
   );
 }
 
+/// [showWalkChoiceDialog] 里的一个选项。
+class WalkDialogChoice<T> {
+  const WalkDialogChoice(
+    this.value,
+    this.label, {
+    this.primary = false,
+    this.destructive = false,
+  });
+
+  final T value;
+  final String label;
+
+  /// 主操作：实心按钮
+  final bool primary;
+
+  /// 危险操作：红色文字
+  final bool destructive;
+}
+
+/// 三个或更多选项的对话框。按钮宽度放不下时由系统自动换成竖排。
+/// 返回所选项的 value；点到对话框外返回 null。
+Future<T?> showWalkChoiceDialog<T>(
+  BuildContext context, {
+  required IconData icon,
+  required String title,
+  String? message,
+  List<WalkSummaryItem>? summary,
+  required List<WalkDialogChoice<T>> choices,
+}) {
+  return showDialog<T>(
+    context: context,
+    builder: (ctx) {
+      final cs = Theme.of(ctx).colorScheme;
+      final text = Theme.of(ctx).textTheme;
+      return AlertDialog(
+        icon: Icon(icon, color: cs.primary),
+        title: Text(title, textAlign: TextAlign.center),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (message != null)
+              Text(
+                message,
+                style: text.bodyMedium?.copyWith(
+                  color: cs.onSurfaceVariant,
+                  height: 1.5,
+                ),
+              ),
+            if (summary != null) ...[
+              const SizedBox(height: 14),
+              WalkSummaryRow(items: summary),
+            ],
+          ],
+        ),
+        actions: [
+          for (final c in choices)
+            c.primary
+                ? FilledButton(
+                    onPressed: () => Navigator.pop(ctx, c.value),
+                    child: Text(c.label),
+                  )
+                : TextButton(
+                    onPressed: () => Navigator.pop(ctx, c.value),
+                    style: c.destructive
+                        ? TextButton.styleFrom(foregroundColor: cs.error)
+                        : null,
+                    child: Text(c.label),
+                  ),
+        ],
+      );
+    },
+  );
+}
+
 class WalkSummaryItem {
   const WalkSummaryItem(this.label, this.value);
   final String label;
@@ -82,29 +157,39 @@ class WalkSummaryRow extends StatelessWidget {
         color: cs.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(WalkRadius.md),
       ),
+      // 窄屏（360 宽的手机上对话框只有 280 宽）三项放不下时，
+      // 每项在自己那一份宽度里等比缩小，而不是溢出
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          for (final i in items)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  i.label,
-                  style: text.labelSmall?.copyWith(
-                    color: cs.onSurfaceVariant,
-                    fontWeight: FontWeight.w400,
-                  ),
+          for (var n = 0; n < items.length; n++) ...[
+            if (n > 0) const SizedBox(width: 8),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      items[n].label,
+                      style: text.labelSmall?.copyWith(
+                        color: cs.onSurfaceVariant,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      items[n].value,
+                      style: text.titleMedium?.copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  i.value,
-                  style: text.titleMedium?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
+              ),
             ),
+          ],
         ],
       ),
     );

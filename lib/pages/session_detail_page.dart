@@ -199,10 +199,7 @@ class _SessionDetailPageState extends State<SessionDetailPage>
         ],
         _statGrid(record),
         if (record.status == SessionStatus.recovered)
-          _note(
-            Icons.restore,
-            '这条记录是 App 被系统关闭后恢复的，时长按轨迹点推算，可能和实际略有出入。',
-          ),
+          _note(Icons.restore, '这条记录是 App 被系统关闭后恢复的，时长按轨迹点推算，可能和实际略有出入。'),
         if (_track.length >= 2)
           _note(
             Icons.info_outline,
@@ -216,9 +213,7 @@ class _SessionDetailPageState extends State<SessionDetailPage>
   Widget _summary(SessionRecord r, DateTime localStart) {
     final cs = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final end = r.endTime == null
-        ? null
-        : localTimeIn(r.endTime!, r.timezone);
+    final end = r.endTime == null ? null : localTimeIn(r.endTime!, r.timezone);
     final dateText = end == null
         ? dateLabel(localStart)
         : '${dateLabel(localStart)}–${two(end.hour)}:${two(end.minute)}';
@@ -226,33 +221,35 @@ class _SessionDetailPageState extends State<SessionDetailPage>
         ? r.distanceM / 1000 / (r.movingDurationS / 3600)
         : 0.0;
 
-    Widget cell(String label, String value, {required int flex, TextStyle? style}) =>
-        Expanded(
-          flex: flex,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: text.labelSmall?.copyWith(
-                  color: cs.onSurfaceVariant,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              const SizedBox(height: 2),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  value,
-                  style: (style ?? WalkType.metricXS).copyWith(
-                    color: cs.onSurface,
-                  ),
-                ),
-              ),
-            ],
+    Widget cell(
+      String label,
+      String value, {
+      required int flex,
+      TextStyle? style,
+    }) => Expanded(
+      flex: flex,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: text.labelSmall?.copyWith(
+              color: cs.onSurfaceVariant,
+              fontWeight: FontWeight.w400,
+            ),
           ),
-        );
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              value,
+              style: (style ?? WalkType.metricXS).copyWith(color: cs.onSurface),
+            ),
+          ),
+        ],
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +275,12 @@ class _SessionDetailPageState extends State<SessionDetailPage>
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              cell('距离 km', fmtKm(r.distanceM), flex: 13, style: WalkType.metricM),
+              cell(
+                '距离 km',
+                fmtKm(r.distanceM),
+                flex: 13,
+                style: WalkType.metricM,
+              ),
               cell('总时长', fmtMmSs(r.totalDurationS), flex: 10),
               cell('移动时长', fmtMmSs(r.movingDurationS), flex: 10),
               cell('配速 /km', fmtPace(avgKmh) ?? '—', flex: 10),
@@ -338,10 +340,8 @@ class _SessionDetailPageState extends State<SessionDetailPage>
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: cs.onSurfaceVariant,
-                height: 1.5,
-              ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: cs.onSurfaceVariant, height: 1.5),
             ),
           ),
         ],

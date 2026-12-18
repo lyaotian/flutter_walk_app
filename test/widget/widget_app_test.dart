@@ -59,7 +59,13 @@ void main() {
         await data.sessions.finishSession(
           id,
           endTime: DateTime.now().toUtc(),
-          summary: summary(distanceM: 3600, movingS: 2520, totalS: 2600, walkM: 3600, walkS: 2520),
+          summary: summary(
+            distanceM: 3600,
+            movingS: 2520,
+            totalS: 2600,
+            walkM: 3600,
+            walkS: 2520,
+          ),
         );
       });
 

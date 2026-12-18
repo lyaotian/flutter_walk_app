@@ -67,9 +67,7 @@ List<WalkTrackRun> buildTrackRuns(
     final level = levelOf(i);
     if (runPoints == null || runLevel != level) {
       runLevel = level;
-      runPoints = <WalkGeoPoint>[
-        WalkGeoPoint(pts[i - 1].lat, pts[i - 1].lng),
-      ];
+      runPoints = <WalkGeoPoint>[WalkGeoPoint(pts[i - 1].lat, pts[i - 1].lng)];
       runs.add(WalkTrackRun(level: level, points: runPoints));
     }
     runPoints.add(WalkGeoPoint(pts[i].lat, pts[i].lng));
@@ -123,7 +121,8 @@ WalkCameraFit? fitCamera(
   final yMax = _mercatorY(maxLat);
   final centerLng = (minLng + maxLng) / 2;
   final centerY = (yMin + yMax) / 2;
-  final centerLat = (2 * math.atan(math.exp(centerY)) - math.pi / 2) * 180 / math.pi;
+  final centerLat =
+      (2 * math.atan(math.exp(centerY)) - math.pi / 2) * 180 / math.pi;
 
   final lngFraction = (maxLng - minLng) / 360;
   final latFraction = (yMax - yMin) / (2 * math.pi);
@@ -137,11 +136,13 @@ WalkCameraFit? fitCamera(
   if (w <= 1) w = viewport.width;
   if (h <= 1) h = viewport.height;
 
+  // 按范围算出的缩放再减 0.1 级，给取整误差留一点余量；
+  // 某个方向几乎没有跨度时直接用上限（不减），否则会得到 17.9 这样的数
   double zoomFor(double pixels, double fraction) =>
-      fraction <= 1e-9 ? maxZoom : _log2(pixels / (512 * fraction));
+      fraction <= 1e-9 ? maxZoom : _log2(pixels / (512 * fraction)) - 0.1;
 
-  // 再减 0.1 级，给取整误差留一点余量
-  final zoom = (math.min(zoomFor(w, lngFraction), zoomFor(h, latFraction)) - 0.1)
+  final zoom = math
+      .min(zoomFor(w, lngFraction), zoomFor(h, latFraction))
       .clamp(minZoom, maxZoom);
   return WalkCameraFit(lat: centerLat, lng: centerLng, zoom: zoom.toDouble());
 }

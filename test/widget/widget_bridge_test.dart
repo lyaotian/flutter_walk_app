@@ -17,7 +17,10 @@ void main() {
 
   late MethodChannelWalkWidgetBridge bridge;
 
-  setUp(() => bridge = MethodChannelWalkWidgetBridge(channel: channel, enabled: true));
+  setUp(
+    () =>
+        bridge = MethodChannelWalkWidgetBridge(channel: channel, enabled: true),
+  );
 
   tearDown(() {
     bridge.dispose();
@@ -63,7 +66,10 @@ void main() {
         calls++;
         return null;
       });
-      final off = MethodChannelWalkWidgetBridge(channel: channel, enabled: false);
+      final off = MethodChannelWalkWidgetBridge(
+        channel: channel,
+        enabled: false,
+      );
 
       await off.update(snapshot);
       final action = await off.takePendingAction();
@@ -106,7 +112,9 @@ void main() {
 
   group('原生通知有新指令', () {
     Future<void> nativeCalls(String method) async {
-      final data = const StandardMethodCodec().encodeMethodCall(MethodCall(method));
+      final data = const StandardMethodCodec().encodeMethodCall(
+        MethodCall(method),
+      );
       await messenger.handlePlatformMessage(channel.name, data, (_) {});
     }
 

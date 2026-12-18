@@ -267,55 +267,63 @@ class _Legend extends StatelessWidget {
     final r = track.rangeOf(kind);
     final ramp = isSpeed ? palette.speedRamp : palette.elevationRamp;
     String f(double v) => v.toStringAsFixed(kind.decimals);
-    return Container(
-      constraints: const BoxConstraints(minWidth: 118),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-      decoration: BoxDecoration(
-        color: cs.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(WalkRadius.md),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x26000000),
-            blurRadius: 3,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            isSpeed ? '按速度着色' : '按海拔着色',
-            style: text.labelSmall?.copyWith(
-              color: cs.onSurfaceVariant,
-              fontWeight: FontWeight.w400,
+    // 图例放在横向 Row 里，宽度不受限制；里面的 Column 用了 stretch（让渐变条撑满），
+    // 必须先用 IntrinsicWidth 把宽度定成「文字需要的宽度」，否则会要求无限宽。
+    return IntrinsicWidth(
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 118),
+        padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+        decoration: BoxDecoration(
+          color: cs.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(WalkRadius.md),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x26000000),
+              blurRadius: 3,
+              offset: Offset(0, 1),
             ),
-          ),
-          const SizedBox(height: 5),
-          Container(
-            height: 6,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(3),
-              gradient: LinearGradient(colors: ramp),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              isSpeed ? '按速度着色' : '按海拔着色',
+              style: text.labelSmall?.copyWith(
+                color: cs.onSurfaceVariant,
+                fontWeight: FontWeight.w400,
+              ),
             ),
-          ),
-          const SizedBox(height: 5),
-          if (r != null)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  f(r.min),
-                  style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant),
-                ),
-                Text(
-                  '${f(r.max)} ${kind.unit}',
-                  style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant),
-                ),
-              ],
+            const SizedBox(height: 5),
+            Container(
+              height: 6,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(3),
+                gradient: LinearGradient(colors: ramp),
+              ),
             ),
-        ],
+            const SizedBox(height: 5),
+            if (r != null)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    f(r.min),
+                    style: text.labelSmall?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                  Text(
+                    '${f(r.max)} ${kind.unit}',
+                    style: text.labelSmall?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }

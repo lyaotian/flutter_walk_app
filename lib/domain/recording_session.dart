@@ -77,6 +77,31 @@ class RecordingSession {
     return newId;
   }
 
+  /// 接上一条没结束的记录继续记（崩溃恢复后用户选了「继续记录」）。
+  ///
+  /// 体重沿用记录开始时的，不取现在的资料，和原来的卡路里口径保持一致。
+  /// [acceptedPoints] 是已落库的有效点（按时间顺序），用来重建累计爬升，
+  /// 这样接着记之后的爬升是在原来的基础上累加，不会从头算。
+  Future<void> attach({
+    required SessionRecord record,
+    required Iterable<TrackPointData> acceptedPoints,
+  }) async {
+    if (_id != null) throw StateError('已经在记录中');
+    final p = await profile.get();
+    _usedDefaultWeight = p == null;
+    _weightKg = record.userWeightKg;
+    _id = record.id;
+    _buffer.clear();
+    _elevation.reset();
+    for (final point in acceptedPoints) {
+      final altitude = point.altitudeM;
+      if (altitude != null && altitude.isFinite) _elevation.add(altitude);
+    }
+    flushError = null;
+    _timer?.cancel();
+    _timer = Timer.periodic(flushInterval, (_) => unawaited(flush()));
+  }
+
   /// 接 WalkGpsTracker.onPosition。[accepted] 为 false 的点也保存，标记为已过滤。
   void onPosition(Position position, bool accepted) {
     if (_id == null) return;

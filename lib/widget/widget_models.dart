@@ -8,7 +8,8 @@ import '../domain/formatters.dart';
 import '../domain/time_zone_utils.dart';
 
 /// yyyy-MM-dd，按手机当前时区的本地日期。
-String widgetDateKey(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${two(d.month)}-${two(d.day)}';
+String widgetDateKey(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${two(d.month)}-${two(d.day)}';
 
 /// 小组件上能看到的三种状态。
 enum WalkWidgetPhase { idle, recording, paused }

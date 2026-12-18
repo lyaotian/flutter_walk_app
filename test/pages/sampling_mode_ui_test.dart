@@ -61,7 +61,9 @@ void main() {
       await pumpApp(tester, data, settings);
       expect(find.text('标准模式'), findsOneWidget);
 
-      await tester.tap(find.byIcon(samplingModeIcon(WalkSamplingMode.standard)));
+      await tester.tap(
+        find.byIcon(samplingModeIcon(WalkSamplingMode.standard)),
+      );
       await pumpAnimations(tester);
       expect(option('saver'), findsOneWidget);
       expect(option('standard'), findsOneWidget);
@@ -92,7 +94,9 @@ void main() {
     try {
       await pumpApp(tester, data, settings);
 
-      await tester.tap(find.byIcon(samplingModeIcon(WalkSamplingMode.standard)));
+      await tester.tap(
+        find.byIcon(samplingModeIcon(WalkSamplingMode.standard)),
+      );
       await pumpAnimations(tester);
       await tester.tap(option('precise'));
       await pumpAnimations(tester);
@@ -111,7 +115,9 @@ void main() {
     try {
       await pumpApp(tester, data, settings);
 
-      await tester.tap(find.byIcon(samplingModeIcon(WalkSamplingMode.standard)));
+      await tester.tap(
+        find.byIcon(samplingModeIcon(WalkSamplingMode.standard)),
+      );
       await pumpAnimations(tester);
       await tester.tapAt(const Offset(180, 40));
       await pumpAnimations(tester);
@@ -131,7 +137,9 @@ void main() {
     try {
       await pumpApp(tester, data, settings);
 
-      await tester.tap(find.byIcon(samplingModeIcon(WalkSamplingMode.standard)));
+      await tester.tap(
+        find.byIcon(samplingModeIcon(WalkSamplingMode.standard)),
+      );
       await pumpAnimations(tester);
       await tester.tap(option('precise'));
       await pumpAnimations(tester);
@@ -227,7 +235,9 @@ void main() {
   });
 
   test('三个模式的图标各不相同', () {
-    final icons = {for (final m in WalkSamplingMode.values) samplingModeIcon(m)};
+    final icons = {
+      for (final m in WalkSamplingMode.values) samplingModeIcon(m),
+    };
     expect(icons, hasLength(WalkSamplingMode.values.length));
   });
 }

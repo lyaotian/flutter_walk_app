@@ -225,6 +225,9 @@ class _WalkHomePageState extends State<WalkHomePage> {
   );
 }
 
+/// 启动时发现上次没正常结束的记录，用户的选择。
+enum _RecoveryChoice { resume, save, discard }
+
 class _RecordPage extends StatefulWidget {
   const _RecordPage({
     required this.data,
@@ -254,13 +257,18 @@ class _RecordPage extends StatefulWidget {
   State<_RecordPage> createState() => _RecordPageState();
 }
 
-class _RecordPageState extends State<_RecordPage> {
+class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
   final GlobalKey<WalkLiveMapState> _mapKey = GlobalKey<WalkLiveMapState>();
   final WalkGpsTracker _gpsTracker = WalkGpsTracker();
   late final RecordingSession _session;
   final Stopwatch _stopwatch = Stopwatch();
   Timer? _ticker;
   Duration _elapsed = Duration.zero;
+
+  /// 恢复上次记录时，之前已经记下的时长。秒表只管这次打开之后走的那一段。
+  Duration _elapsedBase = Duration.zero;
+
+  Duration get _totalElapsed => _elapsedBase + _stopwatch.elapsed;
   bool _started = false;
   bool _recording = false;
   bool _busy = false;
@@ -301,6 +309,7 @@ class _RecordPageState extends State<_RecordPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _session = RecordingSession(
       sessions: widget.data.sessions,
       profile: widget.data.profile,
@@ -313,9 +322,7 @@ class _RecordPageState extends State<_RecordPage> {
         unawaited(_consumeWidgetAction());
     // 启动后检查上次是否有没正常结束的记录（App 被系统杀掉等），
     // 处理完再执行小组件带来的指令，免得和恢复提示撞在一起
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => unawaited(_startUp()),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_startUp()));
   }
 
   Future<void> _startUp() async {
@@ -332,7 +339,7 @@ class _RecordPageState extends State<_RecordPage> {
       WalkWidgetLive(
         phase: phase,
         distanceM: _gpsTracker.distanceMeters,
-        elapsed: _stopwatch.elapsed,
+        elapsed: _totalElapsed,
         speedKmh: _gpsTracker.speedKmh,
         gpsLabel: _accuracyLabel,
       ),
@@ -356,13 +363,15 @@ class _RecordPageState extends State<_RecordPage> {
     }
   }
 
-  /// 找出没正常结束的记录，询问保存还是丢弃（设计文档 7.3 异常退出恢复）。
-  /// 暂不支持「继续记录」：实时状态（距离、计时）没有保存，无法接着算。
+  /// 找出没正常结束的记录，询问继续、保存还是丢弃（设计文档 7.3 异常退出恢复）。
+  /// 继续记录只对最新的一条、最后一个点不超过 3 小时的开放；
+  /// 距离、时长、轨迹都由已落库的点重新算出（见 [buildResumeState]）。
   Future<void> _checkUnfinished() async {
     try {
       final list = await loadUnfinishedSessions(widget.data.sessions);
       var changed = false;
-      for (final u in list) {
+      for (var i = 0; i < list.length; i++) {
+        final u = list[i];
         if (!mounted) return;
         if (u.pointCount == 0) {
           await discardUnfinishedSession(widget.data.sessions, u);
@@ -370,33 +379,71 @@ class _RecordPageState extends State<_RecordPage> {
           continue;
         }
         final start = localTimeIn(u.record.startTime, u.record.timezone);
-        final save = await showWalkDialog(
-          context,
-          icon: Icons.restore,
-          title: '上次的步行没有正常结束',
-          message:
-              '${dateLabel(start)} 开始的记录中断了，可能是 App 被系统关闭。中断前的轨迹已经保存，要保存这次记录吗？',
-          summary: [
-            WalkSummaryItem('距离', '${fmtKm(u.summary.distanceM)} km'),
-            WalkSummaryItem('时长', fmtMmSs(u.summary.totalDurationS)),
-            WalkSummaryItem(
-              '卡路里（估算）',
-              '${u.summary.caloriesKcal.round()} kcal',
-            ),
-          ],
-          confirmLabel: '保存记录',
-          cancelLabel: '丢弃',
-          destructiveCancel: true,
-        );
-        if (!mounted) return;
-        if (save == true) {
-          await saveUnfinishedSession(widget.data.sessions, u);
-          changed = true;
-        } else if (save == false) {
-          await discardUnfinishedSession(widget.data.sessions, u);
-          changed = true;
+        // 只有最新的一条、中断不久的才能接着记（见 kMaxResumeAge）
+        final canResume = i == 0 && !_started && u.canResume(DateTime.now());
+        final _RecoveryChoice? choice;
+        if (canResume) {
+          choice = await showWalkChoiceDialog<_RecoveryChoice>(
+            context,
+            icon: Icons.restore,
+            title: '上次的步行没有正常结束',
+            message:
+                '${dateLabel(start)} 开始的记录中断了，可能是 App 被系统关闭。中断前的轨迹已经保存。可以接着记录，也可以先保存或丢弃。',
+            summary: [
+              WalkSummaryItem('距离', '${fmtKm(u.resume.distanceM)} km'),
+              WalkSummaryItem('时长', fmtMmSs(u.resume.totalSeconds)),
+              WalkSummaryItem(
+                '卡路里（估算）',
+                '${u.summary.caloriesKcal.round()} kcal',
+              ),
+            ],
+            choices: const [
+              WalkDialogChoice(
+                _RecoveryChoice.discard,
+                '丢弃',
+                destructive: true,
+              ),
+              WalkDialogChoice(_RecoveryChoice.save, '保存'),
+              WalkDialogChoice(_RecoveryChoice.resume, '继续记录', primary: true),
+            ],
+          );
+        } else {
+          final save = await showWalkDialog(
+            context,
+            icon: Icons.restore,
+            title: '上次的步行没有正常结束',
+            message:
+                '${dateLabel(start)} 开始的记录中断了，可能是 App 被系统关闭。中断前的轨迹已经保存，要保存这次记录吗？',
+            summary: [
+              WalkSummaryItem('距离', '${fmtKm(u.summary.distanceM)} km'),
+              WalkSummaryItem('时长', fmtMmSs(u.summary.totalDurationS)),
+              WalkSummaryItem(
+                '卡路里（估算）',
+                '${u.summary.caloriesKcal.round()} kcal',
+              ),
+            ],
+            confirmLabel: '保存记录',
+            cancelLabel: '丢弃',
+            destructiveCancel: true,
+          );
+          choice = save == null
+              ? null
+              : (save ? _RecoveryChoice.save : _RecoveryChoice.discard);
         }
-        // save == null（点到对话框外）：留到下次启动再问
+        if (!mounted) return;
+        switch (choice) {
+          case _RecoveryChoice.resume:
+            await _resumeUnfinished(u);
+          case _RecoveryChoice.save:
+            await saveUnfinishedSession(widget.data.sessions, u);
+            changed = true;
+          case _RecoveryChoice.discard:
+            await discardUnfinishedSession(widget.data.sessions, u);
+            changed = true;
+          case null:
+            // 点到对话框外：留到下次启动再问
+            break;
+        }
       }
       if (changed) widget.onDataChanged();
     } catch (error) {
@@ -404,8 +451,50 @@ class _RecordPageState extends State<_RecordPage> {
     }
   }
 
+  /// 接上被中断的记录，停在「已暂停」，由用户点「继续」再开始定位。
+  /// 不自动开始：刚打开 App 时用户可能不在步行路上，不该一声不响地开始定位。
+  Future<bool> _resumeUnfinished(UnfinishedSession u) async {
+    try {
+      // 给最后一个点打上断点、状态改成已暂停：中断期间的空白不会连成线
+      await widget.data.sessions.pauseSession(u.record.id);
+      await _gpsTracker.clear();
+      final state = u.resume;
+      _gpsTracker.restore(
+        distanceMeters: state.distanceM,
+        movingSeconds: state.movingSeconds,
+        maxSpeedKmh: state.maxSpeedKmh,
+        segments: [
+          for (final segment in state.segments)
+            [for (final p in segment) LatLng(p.latitude, p.longitude)],
+        ],
+      );
+      await _session.attach(
+        record: u.record,
+        acceptedPoints: state.acceptedPoints,
+      );
+      _stopwatch.stop();
+      _stopwatch.reset();
+      _elapsedBase = Duration(seconds: state.totalSeconds);
+      if (!mounted) return false;
+      setState(() {
+        _started = true;
+        _recording = false;
+        _elapsed = _elapsedBase;
+        _gpsError = null;
+      });
+      _pushWidget();
+      _message('已恢复上次的记录，点「继续」接着记录');
+      return true;
+    } catch (error) {
+      debugPrint('恢复记录失败：$error');
+      _message('恢复记录失败：$error');
+      return false;
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _ticker?.cancel();
     _stopwatch.stop();
     widget.widgetBridge.onActionAvailable = null;
@@ -415,6 +504,17 @@ class _RecordPageState extends State<_RecordPage> {
     _session.dispose();
     _gpsTracker.dispose();
     super.dispose();
+  }
+
+  /// 切到后台时把还在内存里的点写进数据库。
+  /// 这样即使之后被系统杀掉，丢的也只是切后台之后的那一小段。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      unawaited(_session.flush());
+    }
   }
 
   void _onSamplingModeChanged() {
@@ -511,6 +611,7 @@ class _RecordPageState extends State<_RecordPage> {
         _stopwatch
           ..stop()
           ..reset();
+        _elapsedBase = Duration.zero;
         _elapsed = Duration.zero;
       }
 
@@ -534,7 +635,7 @@ class _RecordPageState extends State<_RecordPage> {
       _stopwatch.start();
       _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) {
         if (mounted && _recording) {
-          setState(() => _elapsed = _stopwatch.elapsed);
+          setState(() => _elapsed = _totalElapsed);
           // 站着不动时定位不会回调，靠这里定期给小组件一个心跳
           _pushWidget();
         }
@@ -569,7 +670,7 @@ class _RecordPageState extends State<_RecordPage> {
       if (!mounted) return;
       setState(() {
         _recording = false;
-        _elapsed = _stopwatch.elapsed;
+        _elapsed = _totalElapsed;
       });
       _pushWidget();
     } catch (error) {
@@ -585,7 +686,7 @@ class _RecordPageState extends State<_RecordPage> {
     if (!mounted) return;
 
     final distanceM = _gpsTracker.distanceMeters;
-    final totalSeconds = _stopwatch.elapsed.inSeconds;
+    final totalSeconds = _totalElapsed.inSeconds;
     final moving = _gpsTracker.movingDurationSeconds;
     final movingSeconds = moving > totalSeconds ? totalSeconds : moving;
     final kcal = _session.estimateKcal(
@@ -643,6 +744,7 @@ class _RecordPageState extends State<_RecordPage> {
     _stopwatch
       ..stop()
       ..reset();
+    _elapsedBase = Duration.zero;
     if (!mounted) return;
     setState(() {
       _started = false;

@@ -99,4 +99,48 @@ void main() {
 
     expect(await loadUnfinishedSessions(db.sessions), hasLength(2));
   });
+
+  test('暂停时最后一个点正好被过滤：保存的汇总不把暂停前后连起来', () async {
+    final start = tokyoTime(2026, 12, 11, 19, 2);
+    final id = await db.sessions.startSession(
+      startTime: start,
+      timezone: tokyo,
+      userWeightKg: 68,
+    );
+    // 前 29 个有效点 + 1 个被过滤的点，然后暂停：数据库把断点打在这个被过滤的点上
+    final first = makePoints(start, count: 30);
+    await db.sessions.appendPoints(id, [
+      ...first.sublist(0, 29),
+      TrackPointData(
+        timestamp: first[29].timestamp,
+        latitude: first[29].latitude,
+        longitude: first[29].longitude,
+        isFiltered: true,
+      ),
+    ]);
+    await db.sessions.pauseSession(id);
+    await db.sessions.resumeSession(id);
+    // 10 分钟后在 300 米外继续
+    final second = [
+      for (final p in makePoints(
+        start.add(const Duration(minutes: 10)),
+        count: 30,
+      ))
+        TrackPointData(
+          timestamp: p.timestamp,
+          latitude: p.latitude + 300 / 111195,
+          longitude: p.longitude,
+        ),
+    ];
+    await db.sessions.appendPoints(id, second);
+
+    final u = (await loadUnfinishedSessions(db.sessions)).single;
+
+    expect(u.pointCount, 59, reason: '被过滤的点不算');
+    expect(u.summary.distanceM, closeTo((28 + 29) * 1.4, 1.0));
+    expect(u.summary.movingDurationS, 57);
+    // 和「继续记录」那条路径算出来的一致
+    expect(u.summary.distanceM, closeTo(u.resume.distanceM, 0.01));
+    expect(u.summary.movingDurationS, u.resume.movingSeconds);
+  });
 }

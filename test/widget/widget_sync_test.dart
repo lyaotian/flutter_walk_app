@@ -41,7 +41,13 @@ void main() {
       await addFinishedSession(
         db,
         start: tokyoTime(2026, 12, 15, 8, 12),
-        sum: summary(distanceM: 1200, movingS: 876, totalS: 900, walkM: 1200, walkS: 876),
+        sum: summary(
+          distanceM: 1200,
+          movingS: 876,
+          totalS: 900,
+          walkM: 1200,
+          walkS: 876,
+        ),
       );
 
       await sync.refreshIdle();
@@ -143,15 +149,12 @@ void main() {
       sync.updateLive(recording(100));
       sync.updateLive(WalkWidgetLive.idle);
 
-      expect(
-        bridge.updates.map((u) => u.phase),
-        [
-          WalkWidgetPhase.recording,
-          WalkWidgetPhase.paused,
-          WalkWidgetPhase.recording,
-          WalkWidgetPhase.idle,
-        ],
-      );
+      expect(bridge.updates.map((u) => u.phase), [
+        WalkWidgetPhase.recording,
+        WalkWidgetPhase.paused,
+        WalkWidgetPhase.recording,
+        WalkWidgetPhase.idle,
+      ]);
     });
 
     test('通道推送失败：不抛异常，下一次状态变化照常推', () async {

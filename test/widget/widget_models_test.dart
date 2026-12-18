@@ -181,12 +181,24 @@ void main() {
       await addFinishedSession(
         db,
         start: tokyoTime(2026, 12, 15, 8, 12),
-        sum: summary(distanceM: 1200, movingS: 876, totalS: 900, walkM: 1200, walkS: 876),
+        sum: summary(
+          distanceM: 1200,
+          movingS: 876,
+          totalS: 900,
+          walkM: 1200,
+          walkS: 876,
+        ),
       );
       await addFinishedSession(
         db,
         start: tokyoTime(2026, 12, 15, 18, 26),
-        sum: summary(distanceM: 2400, movingS: 1644, totalS: 1700, walkM: 2400, walkS: 1644),
+        sum: summary(
+          distanceM: 2400,
+          movingS: 1644,
+          totalS: 1700,
+          walkM: 2400,
+          walkS: 1644,
+        ),
       );
 
       final d = await loadWidgetIdleData(db.stats, db.sessions, now);
@@ -211,7 +223,13 @@ void main() {
       await addFinishedSession(
         db,
         start: tokyoTime(2026, 12, 15, 9),
-        sum: summary(distanceM: 9600, movingS: 6750, totalS: 6900, walkM: 9600, walkS: 6750),
+        sum: summary(
+          distanceM: 9600,
+          movingS: 6750,
+          totalS: 6900,
+          walkM: 9600,
+          walkS: 6750,
+        ),
       );
 
       final d = await loadWidgetIdleData(db.stats, db.sessions, now);

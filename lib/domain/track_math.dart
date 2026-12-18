@@ -52,7 +52,11 @@ class ElevationAccumulator {
 
 /// 由已落库的轨迹点重新算出一次记录的汇总，用于崩溃恢复。
 ///
+/// [points] 应包含被过滤的点（按时间升序）：暂停时数据库把断点打在「最后一个点」上，
+/// 那个点可能正好是被过滤的。只传有效点会把这个断点一起丢掉，暂停前后的轨迹就被连起来了。
+///
 /// 规则与实时记录一致：
+/// - 被过滤的点（isFiltered）不参与距离、时长和爬升，但它身上的暂停断点照样生效；
 /// - 暂停断点（segmentBreak）之后不连线，不累计；
 /// - 两点间速度超过 25 km/h 视为漂移，跳过；
 /// - 恢复的记录没有秒表，时长取点间时间差之和，移动时长与总时长相同。
@@ -66,26 +70,34 @@ SessionSummary summarizeStoredPoints(
   var maxMps = 0.0;
   final elevation = ElevationAccumulator();
 
-  for (var i = 0; i < points.length; i++) {
-    final p = points[i];
-    final alt = p.altitudeM;
-    if (alt != null && alt.isFinite) elevation.add(alt);
-    if (i == 0) continue;
-    final prev = points[i - 1];
-    if (prev.segmentBreak) continue;
-    final dt = p.timestamp.difference(prev.timestamp).inMilliseconds / 1000.0;
-    if (dt <= 0) continue;
-    final d = haversineM(
-      prev.latitude,
-      prev.longitude,
-      p.latitude,
-      p.longitude,
-    );
-    final v = d / dt;
-    if (v > maxSpeedMps) continue;
-    distance += d;
-    seconds += dt;
-    if (v > maxMps) maxMps = v;
+  // 当前这一段里上一个有效点；遇到断点就清空，下一个有效点不和它连线
+  TrackPointData? prev;
+  for (final p in points) {
+    if (!p.isFiltered) {
+      final alt = p.altitudeM;
+      if (alt != null && alt.isFinite) elevation.add(alt);
+      final last = prev;
+      if (last != null) {
+        final dt =
+            p.timestamp.difference(last.timestamp).inMilliseconds / 1000.0;
+        if (dt > 0) {
+          final d = haversineM(
+            last.latitude,
+            last.longitude,
+            p.latitude,
+            p.longitude,
+          );
+          final v = d / dt;
+          if (v <= maxSpeedMps) {
+            distance += d;
+            seconds += dt;
+            if (v > maxMps) maxMps = v;
+          }
+        }
+      }
+      prev = p;
+    }
+    if (p.segmentBreak) prev = null;
   }
 
   final secs = seconds.round();

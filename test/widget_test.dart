@@ -9,6 +9,7 @@ import 'package:flutter_walk_app/location/notification_permission.dart';
 import 'package:flutter_walk_app/main.dart';
 import 'package:flutter_walk_app/ui/components/components.dart';
 import 'package:flutter_walk_app/ui/replay/maplibre_live_map.dart';
+import 'package:material_ui/material_ui.dart' show AlertDialog;
 
 /// 种一条已结束的记录：2025-03-10 东京 18:12 开始，4.82 km。
 /// 日期固定在过去，避免和「今天」重合导致断言随日期变化。

@@ -102,6 +102,39 @@ class WalkGpsTracker extends ChangeNotifier {
     }
   }
 
+  /// 接上一次被中断的记录：灌入已有的距离、时长、最高速度和轨迹。
+  ///
+  /// 必须在定位停止时调用（先 [clear]）。之后点「继续」会走 [start]，
+  /// 它会另开一段新轨迹，所以中断期间的空白不会被连成线，也不会多算距离。
+  void restore({
+    required double distanceMeters,
+    required int movingSeconds,
+    required double maxSpeedKmh,
+    required List<List<LatLng>> segments,
+  }) {
+    if (_subscription != null) {
+      throw StateError('定位还在进行，不能恢复记录');
+    }
+    _segments
+      ..clear()
+      ..addAll(
+        segments.where((s) => s.isNotEmpty).map((s) => List<LatLng>.of(s)),
+      );
+    _previousAccepted = null;
+    _currentPosition = null;
+    _distanceMeters = distanceMeters.isFinite && distanceMeters > 0
+        ? distanceMeters
+        : 0;
+    _movingDurationSeconds = movingSeconds > 0 ? movingSeconds.toDouble() : 0;
+    _maxSpeedKmh = maxSpeedKmh.isFinite && maxSpeedKmh > 0 ? maxSpeedKmh : 0;
+    _speedKmh = 0;
+    _accuracyMeters = 0;
+    _headingDegrees = null;
+    _streamError = null;
+    _revision++;
+    notifyListeners();
+  }
+
   Future<void> pause() async {
     final subscription = _subscription;
     _subscription = null;

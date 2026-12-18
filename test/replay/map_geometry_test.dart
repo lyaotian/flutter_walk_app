@@ -62,9 +62,7 @@ void main() {
   });
 
   group('buildTrackRuns', () {
-    final five = track([
-      for (var i = 0; i < 5; i++) p(35 + i * 0.001, 139),
-    ]);
+    final five = track([for (var i = 0; i < 5; i++) p(35 + i * 0.001, 139)]);
 
     test('不着色：一整条', () {
       final runs = buildTrackRuns(five);
@@ -142,10 +140,7 @@ void main() {
     const noPadding = EdgeInsets.zero;
 
     test('空轨迹返回 null', () {
-      expect(
-        fitCamera(const WalkTrack([]), viewport: viewport),
-        isNull,
-      );
+      expect(fitCamera(const WalkTrack([]), viewport: viewport), isNull);
     });
 
     test('只有一个点：以它为中心，用固定缩放', () {

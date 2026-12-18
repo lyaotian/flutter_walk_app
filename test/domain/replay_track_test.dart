@@ -117,7 +117,11 @@ void main() {
         pt(t0, 35.670),
         pt(t0.add(const Duration(seconds: 1)), double.nan),
         pt(t0.add(const Duration(seconds: 2)), 95),
-        pt(t0.add(const Duration(seconds: 3)), 35.670 + 3 * _step, lng: double.nan),
+        pt(
+          t0.add(const Duration(seconds: 3)),
+          35.670 + 3 * _step,
+          lng: double.nan,
+        ),
         pt(t0.add(const Duration(seconds: 4)), 35.670 + 4 * _step),
       ];
 
