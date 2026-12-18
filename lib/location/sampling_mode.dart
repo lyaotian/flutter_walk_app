@@ -82,12 +82,33 @@ WalkSamplingConfig samplingConfigFor(WalkSamplingMode mode) => switch (mode) {
   ),
 };
 
-/// 生成 geolocator 的定位设置。Android 带前台服务通知（后台继续定位用）。
+/// 生成 geolocator 的定位设置。
+///
+/// - Android：带前台服务通知（后台继续定位用）；
+/// - iOS：允许后台继续定位，并在状态栏显示蓝色的定位指示。
+///   需要 Info.plist 里的 UIBackgroundModes 包含 location，否则系统会直接报错；
+///   iOS 没有「定位间隔」可设，省电模式在 iOS 上只靠 3 米的距离过滤省电；
+/// - 其他平台：只有精度和距离过滤。
 LocationSettings locationSettingsFor(
   WalkSamplingMode mode, {
   required bool android,
+  bool ios = false,
 }) {
   final config = samplingConfigFor(mode);
+  if (!android && ios) {
+    return AppleSettings(
+      accuracy: config.accuracy,
+      distanceFilter: config.distanceFilter,
+      // 告诉系统这是运动类定位，系统会按步行、跑步的特点优化
+      activityType: ActivityType.fitness,
+      // 默认 iOS 会在「看起来没在动」时自动暂停定位，而且不会自己恢复。
+      // 步行中等红灯、休息都可能触发，所以关掉
+      pauseLocationUpdatesAutomatically: false,
+      // 切到后台时状态栏显示蓝色指示，用户知道还在记录，也能点它回到 App
+      showBackgroundLocationIndicator: true,
+      allowBackgroundLocationUpdates: true,
+    );
+  }
   if (!android) {
     return LocationSettings(
       accuracy: config.accuracy,

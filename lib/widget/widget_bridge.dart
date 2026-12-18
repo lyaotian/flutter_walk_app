@@ -48,7 +48,7 @@ class MethodChannelWalkWidgetBridge implements WalkWidgetBridge {
   }
 
   /// 和 Kotlin 里的 WalkWidgetChannel.NAME 保持一致
-  static const String channelName = 'com.example.flutter_walk_app/widget';
+  static const String channelName = 'org.eu.lyaotian.flutter_walk_app/widget';
 
   final MethodChannel _channel;
   final bool _enabled;

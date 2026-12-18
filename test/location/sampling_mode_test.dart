@@ -58,6 +58,32 @@ void main() {
       }
     });
 
+    test('iOS：允许后台定位、不自动暂停、显示蓝色指示、按运动类定位', () {
+      for (final mode in WalkSamplingMode.values) {
+        final s = locationSettingsFor(mode, android: false, ios: true);
+        final c = samplingConfigFor(mode);
+
+        expect(s, isA<AppleSettings>());
+        s as AppleSettings;
+        expect(s.accuracy, c.accuracy);
+        expect(s.distanceFilter, c.distanceFilter);
+        expect(s.allowBackgroundLocationUpdates, isTrue);
+        expect(
+          s.pauseLocationUpdatesAutomatically,
+          isFalse,
+          reason: '自动暂停后不会自己恢复，等红灯就可能断掉',
+        );
+        expect(s.showBackgroundLocationIndicator, isTrue);
+        expect(s.activityType, ActivityType.fitness);
+      }
+    });
+
+    test('ios 参数不传时（默认 false）不会给出 iOS 设置', () {
+      final s = locationSettingsFor(WalkSamplingMode.standard, android: false);
+
+      expect(s, isNot(isA<AppleSettings>()));
+    });
+
     test('非 Android：只有精度和距离过滤', () {
       final s = locationSettingsFor(WalkSamplingMode.saver, android: false);
 

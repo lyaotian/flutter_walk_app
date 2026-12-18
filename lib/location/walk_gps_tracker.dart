@@ -59,12 +59,15 @@ class WalkGpsTracker extends ChangeNotifier {
     if (_subscription != null) return;
 
     await _ensureLocationPermission();
+    final platform = defaultTargetPlatform;
+    if (platform == TargetPlatform.iOS) await _ensurePreciseLocation();
     _streamError = null;
     beginSegment();
 
     final settings = locationSettingsFor(
       mode,
-      android: defaultTargetPlatform == TargetPlatform.android,
+      android: platform == TargetPlatform.android,
+      ios: platform == TargetPlatform.iOS,
     );
 
     _subscription = Geolocator.getPositionStream(locationSettings: settings)
@@ -79,6 +82,24 @@ class WalkGpsTracker extends ChangeNotifier {
   }
 
   Future<void> ensureLocationPermission() => _ensureLocationPermission();
+
+  /// iOS 14 起用户可以关掉「精确位置」。关掉后误差常常有几公里，
+  /// 每个点都会被「精度大于 30 米丢弃」的规则过滤掉，记下来是一条空轨迹，
+  /// 所以开始记录前先拦下来，告诉用户去哪里打开。
+  /// 只在开始记录时检查：「定位到当前位置」用模糊位置也够用。
+  Future<void> _ensurePreciseLocation() async {
+    final LocationAccuracyStatus status;
+    try {
+      status = await Geolocator.getLocationAccuracy();
+    } catch (error) {
+      // 查不到时不拦，按原样开始
+      debugPrint('查询精确位置开关失败：$error');
+      return;
+    }
+    if (status == LocationAccuracyStatus.reduced) {
+      throw const WalkGpsException(kPreciseLocationOffMessage);
+    }
+  }
 
   @visibleForTesting
   void beginSegment() {
@@ -242,6 +263,10 @@ class WalkGpsTracker extends ChangeNotifier {
     super.dispose();
   }
 }
+
+/// iOS 关掉了「精确位置」时的提示。
+const String kPreciseLocationOffMessage =
+    '「精确位置」已关闭，无法记录轨迹。请到 设置 › 本 App › 位置，打开「精确位置」。';
 
 class WalkGpsException implements Exception {
   const WalkGpsException(this.message);

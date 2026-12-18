@@ -57,20 +57,26 @@ class WalkMetric extends StatelessWidget {
     return Semantics(
       label: '$value${unit ?? ''}',
       child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: crossAxisAlignment,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Text(value, style: s),
-            if (unit != null) ...[
-              const SizedBox(width: 4),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(unit!, style: u),
-              ),
+        // 字号很大（记录页 68），窄屏或距离很长（如 123.45 km）时可能放不下，
+        // 放不下就整体等比缩小，而不是溢出。宽度足够时和原来一样大。
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.bottomStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: crossAxisAlignment,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(value, style: s),
+              if (unit != null) ...[
+                const SizedBox(width: 4),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(unit!, style: u),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

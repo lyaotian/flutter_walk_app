@@ -30,7 +30,7 @@ void main() {
   test('通道名和 Kotlin 里的 WalkWidgetChannel.NAME 一致', () {
     expect(
       MethodChannelWalkWidgetBridge.channelName,
-      'com.example.flutter_walk_app/widget',
+      'org.eu.lyaotian.flutter_walk_app/widget',
     );
   });
 

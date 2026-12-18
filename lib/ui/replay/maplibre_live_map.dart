@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'map_follow_mode.dart';
+
 class WalkLiveMap extends StatefulWidget {
   const WalkLiveMap({
     super.key,
@@ -10,12 +12,26 @@ class WalkLiveMap extends StatefulWidget {
     required this.currentLocation,
     required this.revision,
     required this.onError,
+    this.showUserLocation = false,
+    this.followMode = WalkMapFollowMode.free,
+    this.onFollowModeChanged,
   });
 
   final List<List<LatLng>> segments;
   final LatLng? currentLocation;
   final int revision;
   final ValueChanged<Object> onError;
+
+  /// 显示地图库自带的「我的位置」：蓝点 + 精度圈 + 指南针朝向。
+  /// 必须在已经有定位权限后才设为 true（Android 上没有权限时地图库不会显示，只打日志）。
+  /// 为 false 时退回原来的绿色圆点（用 [currentLocation]）。
+  final bool showUserLocation;
+
+  /// 镜头跟随方式。只有 [showUserLocation] 为 true 时才能真正跟随。
+  final WalkMapFollowMode followMode;
+
+  /// 地图自己改变了跟随方式（比如用户拖动地图，跟随被取消）时回调。
+  final ValueChanged<WalkMapFollowMode>? onFollowModeChanged;
 
   /// 测试时设为 false，用纯色占位代替原生地图
   /// （flutter test 里没有原生平台视图，创建 MapLibreMap 会抛 MissingPluginException）。
@@ -37,6 +53,15 @@ class WalkLiveMapState extends State<WalkLiveMap> {
   bool _syncAgain = false;
   LatLng? _pendingCameraTarget;
 
+  /// 已经交给地图的跟随方式。和 widget.followMode 不同时才需要再设置一次。
+  WalkMapFollowMode _appliedMode = WalkMapFollowMode.free;
+
+  /// 地图库自己的定位点（「我的位置」打开时才有）
+  LatLng? _nativeLocation;
+
+  /// 代码在移动镜头。这期间地图报告的「跟随被取消」不是用户拖的，忽略掉。
+  bool _movingCamera = false;
+
   @override
   void didUpdateWidget(covariant WalkLiveMap oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -45,9 +70,17 @@ class WalkLiveMapState extends State<WalkLiveMap> {
     final locationChanged =
         oldLocation?.latitude != newLocation?.latitude ||
         oldLocation?.longitude != newLocation?.longitude;
+    final userLocationChanged =
+        oldWidget.showUserLocation != widget.showUserLocation;
     if (_styleLoaded &&
-        (locationChanged || oldWidget.revision != widget.revision)) {
+        (locationChanged ||
+            userLocationChanged ||
+            oldWidget.revision != widget.revision)) {
       unawaited(_syncMapData());
+    }
+    if (widget.followMode != _appliedMode ||
+        (userLocationChanged && widget.showUserLocation)) {
+      unawaited(_applyFollowMode());
     }
   }
 
@@ -58,9 +91,79 @@ class WalkLiveMapState extends State<WalkLiveMap> {
       return;
     }
     _pendingCameraTarget = null;
-    controller.animateCamera(
-      CameraUpdate.newCameraPosition(CameraPosition(target: point, zoom: 16)),
-    );
+    unawaited(_moveCameraTo(controller, point));
+  }
+
+  Future<void> _moveCameraTo(
+    MapLibreMapController controller,
+    LatLng point,
+  ) async {
+    final keep = _appliedMode;
+    _movingCamera = true;
+    try {
+      await controller.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(target: point, zoom: 16),
+        ),
+      );
+      // 代码移动镜头可能会让地图取消跟随，正在跟随时重新接上
+      if (widget.showUserLocation && keep != WalkMapFollowMode.free) {
+        await controller.updateMyLocationTrackingMode(keep.trackingMode);
+      }
+    } catch (error) {
+      debugPrint('移动地图镜头失败：$error');
+    } finally {
+      _movingCamera = false;
+    }
+  }
+
+  /// 把 widget.followMode 交给地图。
+  Future<void> _applyFollowMode() async {
+    final controller = _controller;
+    if (controller == null) return;
+    final from = _appliedMode;
+    final to = widget.followMode;
+    _appliedMode = to;
+    if (!widget.showUserLocation) {
+      // 没有地图自己的定位点，跟随不了，只能把镜头移过去一次
+      final point = widget.currentLocation;
+      if (to != WalkMapFollowMode.free && point != null) {
+        await _moveCameraTo(controller, point);
+      }
+      return;
+    }
+    _movingCamera = true;
+    try {
+      if (from == WalkMapFollowMode.free && to != WalkMapFollowMode.free) {
+        // 从自由切到跟随：先飞到当前位置，放大到街道级别（地图可能缩得很小）
+        final point = _nativeLocation ?? widget.currentLocation;
+        if (point != null) {
+          await controller.animateCamera(
+            CameraUpdate.newCameraPosition(
+              CameraPosition(target: point, zoom: 16),
+            ),
+          );
+        }
+      }
+      await controller.updateMyLocationTrackingMode(to.trackingMode);
+      if (from == WalkMapFollowMode.followHeading &&
+          to != WalkMapFollowMode.followHeading) {
+        // 退出「跟随朝向」：地图转回北朝上
+        await controller.animateCamera(CameraUpdate.bearingTo(0));
+      }
+    } catch (error) {
+      debugPrint('切换地图跟随方式失败：$error');
+      widget.onError(error);
+    } finally {
+      _movingCamera = false;
+    }
+  }
+
+  /// 地图报告跟随方式变了（用户拖地图、转地图等）。
+  void _onTrackingReported(WalkMapFollowMode mode) {
+    if (_movingCamera || mode == _appliedMode) return;
+    _appliedMode = mode;
+    widget.onFollowModeChanged?.call(mode);
   }
 
   void _onMapCreated(MapLibreMapController controller) {
@@ -72,6 +175,10 @@ class WalkLiveMapState extends State<WalkLiveMap> {
   void _onStyleLoaded() {
     _styleLoaded = true;
     unawaited(_syncMapData());
+    if (widget.followMode != WalkMapFollowMode.free) {
+      _appliedMode = WalkMapFollowMode.free;
+      unawaited(_applyFollowMode());
+    }
   }
 
   Future<void> _syncMapData() async {
@@ -102,7 +209,8 @@ class WalkLiveMapState extends State<WalkLiveMap> {
   Future<void> _syncPositionMarker() async {
     final controller = _controller;
     if (controller == null) return;
-    final point = widget.currentLocation;
+    // 显示地图自带的「我的位置」时，不再画自己的圆点，免得出现两个点
+    final point = widget.showUserLocation ? null : widget.currentLocation;
     if (point == null) {
       final previous = _positionCircle;
       if (previous != null) await controller.removeCircle(previous);
@@ -184,6 +292,17 @@ class WalkLiveMapState extends State<WalkLiveMap> {
           onMapCreated: _onMapCreated,
           onStyleLoadedCallback: _onStyleLoaded,
           compassEnabled: false,
-          myLocationEnabled: false,
+          // 「我的位置」：蓝点 + 精度圈；compass 表示按手机指南针显示朝向
+          // （iOS 是扇形光锥，Android 是蓝点边上的方向箭头）
+          myLocationEnabled: widget.showUserLocation,
+          myLocationRenderMode: widget.showUserLocation
+              ? MyLocationRenderMode.compass
+              : MyLocationRenderMode.normal,
+          onUserLocationUpdated: (location) =>
+              _nativeLocation = location.position,
+          onCameraTrackingDismissed: () =>
+              _onTrackingReported(WalkMapFollowMode.free),
+          onCameraTrackingChanged: (mode) =>
+              _onTrackingReported(WalkMapFollowMode.fromTracking(mode)),
         );
 }

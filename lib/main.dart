@@ -28,6 +28,7 @@ import 'pages/settings_page.dart';
 import 'pages/stats_page.dart';
 import 'ui/components/components.dart';
 import 'ui/replay/map_adapter.dart';
+import 'ui/replay/map_follow_mode.dart';
 import 'ui/replay/maplibre_live_map.dart';
 import 'ui/replay/maplibre_replay_adapter.dart';
 import 'widget/widget_bridge.dart';
@@ -196,6 +197,7 @@ class _WalkHomePageState extends State<WalkHomePage> {
         _RecordPage(
           data: widget.data,
           notifications: widget.notifications,
+          locations: widget.locations,
           samplingMode: _samplingMode,
           widgetSync: _widgetSync,
           widgetBridge: _widgetBridge,
@@ -232,6 +234,7 @@ class _RecordPage extends StatefulWidget {
   const _RecordPage({
     required this.data,
     required this.notifications,
+    required this.locations,
     required this.samplingMode,
     required this.widgetSync,
     required this.widgetBridge,
@@ -243,6 +246,7 @@ class _RecordPage extends StatefulWidget {
 
   final WalkData data;
   final WalkNotificationPermission notifications;
+  final WalkLocationPermission locations;
   final SamplingModeSettings samplingMode;
   final WalkWidgetSync widgetSync;
   final WalkWidgetBridge widgetBridge;
@@ -280,7 +284,17 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
   String? _lastStreamError;
   String? _lastMapError;
 
+  /// 有定位权限后显示地图自带的「我的位置」（蓝点 + 朝向）
+  bool _showUserLocation = false;
+
+  /// 地图镜头的跟随方式，定位按钮切换
+  WalkMapFollowMode _followMode = WalkMapFollowMode.free;
+
   bool get _isAndroid => defaultTargetPlatform == TargetPlatform.android;
+  bool get _isIOS => defaultTargetPlatform == TargetPlatform.iOS;
+
+  /// 能做 GPS 实时记录的平台
+  bool get _supportsGps => _isAndroid || _isIOS;
 
   LatLng? get _currentLocation => _gpsTracker.currentLatLng ?? _deviceLocation;
 
@@ -310,6 +324,7 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(_refreshLocationPermission());
     _session = RecordingSession(
       sessions: widget.data.sessions,
       profile: widget.data.profile,
@@ -510,10 +525,30 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
   /// 这样即使之后被系统杀掉，丢的也只是切后台之后的那一小段。
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // 用户可能刚去系统设置里改了定位权限
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_refreshLocationPermission());
+    }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.detached) {
       unawaited(_session.flush());
+    }
+  }
+
+  /// 只查不弹窗：已有定位权限就显示「我的位置」。
+  Future<void> _refreshLocationPermission() async {
+    if (!_supportsGps) return;
+    try {
+      final granted = (await widget.locations.check()).isGranted;
+      if (mounted && granted != _showUserLocation) {
+        setState(() {
+          _showUserLocation = granted;
+          if (!granted) _followMode = WalkMapFollowMode.free;
+        });
+      }
+    } catch (error) {
+      debugPrint('查询定位权限失败：$error');
     }
   }
 
@@ -594,8 +629,8 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
   }
 
   Future<void> _startOrResume() async {
-    if (!_isAndroid) {
-      _message('GPS 实时记录目前仅支持 Android');
+    if (!_supportsGps) {
+      _message('GPS 实时记录目前仅支持 Android 和 iPhone');
       return;
     }
     if (_busy) return;
@@ -605,7 +640,8 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
         // 点开始后直接开始，不再弹确认框。
         // 通知权限：没有它，切到后台后通知栏不会显示「正在记录」
         // （已授权时不会有任何提示；系统的授权弹窗是系统弹的，不在这里控制）
-        if (!await _ensureNotificationPermission()) return;
+        // iOS 后台定位不依赖通知：系统会在状态栏显示蓝色的定位指示，所以只在 Android 上检查
+        if (_isAndroid && !await _ensureNotificationPermission()) return;
         if (!mounted) return;
         await _gpsTracker.clear();
         _stopwatch
@@ -644,6 +680,10 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
         _started = true;
         _recording = true;
         _gpsError = null;
+        _showUserLocation = true;
+        if (_followMode == WalkMapFollowMode.free) {
+          _followMode = WalkMapFollowMode.follow;
+        }
       });
       _pushWidget();
       final location = _currentLocation;
@@ -758,8 +798,8 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
   }
 
   Future<void> _locateCurrentPosition({required bool showErrors}) async {
-    if (!_isAndroid) {
-      if (showErrors) _message('GPS 定位目前仅支持 Android');
+    if (!_supportsGps) {
+      if (showErrors) _message('GPS 定位目前仅支持 Android 和 iPhone');
       return;
     }
     if (_isLocating) return;
@@ -768,12 +808,17 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
       final position = await _gpsTracker.locateCurrentPosition();
       if (!mounted) return;
       final location = LatLng(position.latitude, position.longitude);
+      final followable = _showUserLocation;
       setState(() {
         _deviceLocation = location;
         _deviceAccuracy = position.accuracy;
         _gpsError = null;
+        // 能定位到，说明已经有权限了
+        _showUserLocation = true;
+        _followMode = WalkMapFollowMode.follow;
       });
-      _mapKey.currentState?.recenterTo(location);
+      // 刚拿到权限时「我的位置」还没出来，先手动把镜头移过去
+      if (!followable) _mapKey.currentState?.recenterTo(location);
     } on WalkGpsException catch (error) {
       if (mounted) setState(() => _gpsError = error.message);
       if (showErrors && mounted) _message(error.message);
@@ -783,6 +828,20 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
     } finally {
       if (mounted) setState(() => _isLocating = false);
     }
+  }
+
+  /// 定位按钮。有「我的位置」时按谷歌地图的方式切换跟随：
+  /// 自由 → 跟随 → 跟随朝向 → 跟随……
+  void _onLocateButton() {
+    if (_showUserLocation) {
+      setState(() => _followMode = _followMode.next);
+      return;
+    }
+    _recenterMap();
+  }
+
+  void _onFollowModeChanged(WalkMapFollowMode mode) {
+    if (mounted && mode != _followMode) setState(() => _followMode = mode);
   }
 
   void _recenterMap() {
@@ -832,6 +891,9 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
               currentLocation: _currentLocation,
               revision: _gpsTracker.revision,
               onError: _onMapError,
+              showUserLocation: _showUserLocation,
+              followMode: _followMode,
+              onFollowModeChanged: _onFollowModeChanged,
             ),
           ),
           Positioned(
@@ -897,11 +959,13 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
                 ),
                 const SizedBox(height: 10),
                 _MapActionButton(
-                  icon: Icons.my_location,
-                  label: '定位',
+                  icon: _showUserLocation
+                      ? _followMode.icon
+                      : Icons.my_location,
+                  label: _showUserLocation ? _followMode.tooltip : '定位',
                   emphasized: true,
                   isBusy: _isLocating,
-                  onPressed: _recenterMap,
+                  onPressed: _onLocateButton,
                 ),
               ],
             ),
@@ -932,7 +996,7 @@ class _RecordPageState extends State<_RecordPage> with WidgetsBindingObserver {
                     child: Text(
                       _started
                           ? 'GPS 实时记录 · 轨迹每 5 秒保存到本机'
-                          : 'Android GPS · 地图数据通过网络加载',
+                          : '${_isIOS ? 'iPhone' : 'Android'} GPS · 地图数据通过网络加载',
                       textAlign: TextAlign.center,
                     ),
                   ),
