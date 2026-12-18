@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/images/banner.png" alt="步行记录 Walk Log：开源的 Flutter 散步记录 App" width="100%">
+  <img src="docs/images/banner.png" alt="步行记录 Walk Log：开源的 Flutter 散步记录 App" width="100%">
 </p>
 
 <h1 align="center">步行记录 · Walk Log</h1>
@@ -69,7 +69,7 @@
 ## 界面预览
 
 <p align="center">
-  <img src="doc/images/screens.png" alt="实时记录、轨迹回放、历史与统计、桌面小组件四个界面" width="100%">
+  <img src="docs/images/screens.png" alt="实时记录、轨迹回放、历史与统计、桌面小组件四个界面" width="100%">
 </p>
 
 > 上图为按 App 设计规范绘制的界面示意图，实际界面以运行效果为准。
@@ -157,7 +157,7 @@ lib/
 └── widget/                   桌面小组件的数据同步与推送节流
 
 android/app/src/main/kotlin/…  MainActivity 与桌面小组件（Kotlin）
-doc/                           设计文档、高保真 UI、小组件方案、设计 token
+docs/                           设计文档、高保真 UI、小组件方案、设计 token
 test/                          单元测试与界面测试
 ```
 
@@ -220,4 +220,4 @@ flutter test
 
 本项目以 [MIT License](LICENSE) 开源。你可以自由使用、修改和分发代码，包括用于商业用途，只需保留版权和许可声明。
 
-App 图标和 `doc/images/` 下的宣传图同样以 MIT 许可提供。
+App 图标和 `docs/images/` 下的宣传图同样以 MIT 许可提供。
