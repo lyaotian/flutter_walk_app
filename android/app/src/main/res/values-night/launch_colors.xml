@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式：用深色背景，避免打开时整屏亮白一闪；图标本身是奶油底，照样醒目 -->
+    <color name="launch_background">#1A1F18</color>
+</resources>

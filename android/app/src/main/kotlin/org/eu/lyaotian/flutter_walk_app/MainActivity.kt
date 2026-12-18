@@ -1,4 +1,4 @@
-package com.example.flutter_walk_app
+package org.eu.lyaotian.flutter_walk_app
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,7 +8,7 @@ import io.flutter.plugin.common.MethodChannel
 
 /** 和 Dart 端 lib/widget/widget_bridge.dart 里的 channelName 保持一致。 */
 object WalkWidgetChannel {
-    const val NAME = "com.example.flutter_walk_app/widget"
+    const val NAME = "org.eu.lyaotian.flutter_walk_app/widget"
 }
 
 class MainActivity : FlutterActivity() {

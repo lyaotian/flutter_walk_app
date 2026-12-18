@@ -1,4 +1,4 @@
-package com.example.flutter_walk_app
+package org.eu.lyaotian.flutter_walk_app
 
 import android.content.Context
 import android.os.SystemClock

@@ -1,4 +1,4 @@
-package com.example.flutter_walk_app
+package org.eu.lyaotian.flutter_walk_app
 
 import android.app.PendingIntent
 import android.content.Context
@@ -7,7 +7,7 @@ import android.os.SystemClock
 
 /** 小组件上的点击：打开 App，或者让 App 执行开始 / 暂停 / 继续 / 结束。 */
 object WalkWidgetIntents {
-    private const val PREFIX = "com.example.flutter_walk_app.widget."
+    private const val PREFIX = "org.eu.lyaotian.flutter_walk_app.widget."
     const val START = PREFIX + "START"
     const val PAUSE = PREFIX + "PAUSE"
     const val RESUME = PREFIX + "RESUME"
