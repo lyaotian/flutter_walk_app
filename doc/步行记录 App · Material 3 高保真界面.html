@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #121218 !important;
+  --color-text: #e4e4ed !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-navbar-bg: #1a1a24 !important;
+  --color-navbar-fg: #e4e4ed !important;
+  --color-navbar-divider: #ffffff1f !important;
+  --color-leftnav-bg: #1a1a24 !important;
+  --color-bg-chat-view: #121218 !important;
+  --color-bg-secondary: #1a1a24 !important;
+  --color-bg-tertiary: #1e1e2a !important;
+  --color-bg-hover: #2a2a38 !important;
+  --color-surface: #1e1e2a !important;
+  --color-surface-hover: #2a2a38 !important;
+  --color-surface-active: #353546 !important;
+  --color-border: #ffffff1f !important;
+  --color-border-light: #ffffff0f !important;
+  --color-border-strong: #3a3a4e !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #8575ff !important;
+  --color-primary-dark: #4200db !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-hover-border: #4200db !important;
+  --color-nav-icon-active: #8575ff !important;
+  --color-nav-hover-border: #8575ff !important;
+  --color-primary-alpha-3: color-mix(in srgb, #8575ff 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #8575ff 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #8575ff 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #8575ff 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #8575ff 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #8575ff 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #8575ff 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-focus-ring: #8575ff !important;
+  --color-sidebar-hover: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #8575ff 12%, #121218) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #8575ff !important;
+  --color-accent-foreground: #8575ff !important;
+  --color-accent-dark: #4200db !important;
+  --color-accent-light: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #8575ff !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #8575ff 35%, transparent) !important;
+  --color-primary-bg-solid: #1a1530 !important;
+  --color-user-bubble: #333843 !important;
+  --color-user-bubble-text: #e4e4ed !important;
+  --color-text-secondary: #a0a0b4 !important;
+  --color-text-tertiary: #8a8a9a !important;
+  --color-text-muted: #8a8a9a !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #4ade80 !important;
+  --color-success-dark: #00802f !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #1c2c22 !important;
+  --color-success-border: #0e3d1c !important;
+  --color-success-foreground: #4ade80 !important;
+  --color-success-dark-foreground: #00802f !important;
+  --color-success-text: #4ade80 !important;
+  --color-error: #ff6b6b !important;
+  --color-error-dark: #db0000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #3b1a24 !important;
+  --color-error-bg: #3b1a24 !important;
+  --color-error-border: #5e1a24 !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #ff6b6b !important;
+  --color-error-dark-foreground: #db0000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #ff6b6b !important;
+  --color-warning: #fbbf24 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #3d3520 !important;
+  --color-warning-border: #5e4a1a !important;
+  --color-warning-foreground: #fbbf24 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #60a5fa !important;
+  --color-info-dark: #006ce0 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #1a2a42 !important;
+  --color-info-border: #0f3d6e !important;
+  --color-info-foreground: #60a5fa !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #000000b3 !important;
+  --color-shadow: #0000004d !important;
+  --color-hover: #ffffff0d !important;
+  --color-tooltip-bg: #1e1e2af2 !important;
+  --color-tooltip-text: #e4e4ed !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #ff6b6b !important;
+  --color-voice-red-dark: #db0000 !important;
+  --color-voice-amber: #fbbf24 !important;
+  --color-voice-purple-glow: #8575ff66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0003 !important;
+  --shadow-md: 0 4px 12px #0000004d !important;
+  --shadow-lg: 0 4px 16px 4px #0006, 0 2px 6px 1px #0006 !important;
+  --color-success-bg-solid: #1a3d28 !important;
+  --color-error-bg-solid: #4a2028 !important;
+  --color-error-border-solid: #5e1a24 !important;
+  --color-warning-bg-solid: #4a3a1e !important;
+  --color-warning-text: #fbbf24 !important;
+  --color-info-bg-solid: #1a3050 !important;
+  --color-info-bg-solid-alt: #222240 !important;
+  --color-info-text: #60a5fa !important;
+  --color-info-text-alt: #818cf8 !important;
+  --color-emerald: #34d399 !important;
+  --color-teal: #5eead4 !important;
+  --color-code-bg: #1e1e2a !important;
+  --color-code-header-bg: #252535 !important;
+  --color-code-text: #e4e4ed !important;
+  --color-code-border: #2e2e3e !important;
+  --color-code-muted: #6e6e82 !important;
+  --color-inline-code-bg: #1e1e2a !important;
+  --color-inline-code-text: #e4e4ed !important;
+  --color-inline-code-border: #2e2e3e !important;
+  --color-scrollbar-thumb: #3a3a4e !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #6366f1 !important;
+  --qs-data-cat-02: #f59e0b !important;
+  --qs-data-cat-03: #06b6d4 !important;
+  --qs-data-cat-04: #a78bfa !important;
+  --qs-data-cat-05: #22c55e !important;
+  --qs-data-cat-06: #0284c7 !important;
+  --qs-data-cat-07: #e879f9 !important;
+  --qs-data-cat-08: #a3e635 !important;
+  --qs-data-cat-09: #60a5fa !important;
+  --qs-data-cat-10: #f9a8d4 !important;
+  --qs-data-cat-11: #f97316 !important;
+  --qs-data-cat-12: #5eead4 !important;
+  --qs-data-cat-other: #a3a3a3 !important;
+  --qs-content: #06080b !important;
+  --qs-main: #131920 !important;
+  --qs-primary-foreground: #f9f9fb !important;
+  --qs-secondary-foreground: #b4b4bb !important;
+  --qs-tertiary-foreground: #8a8a9a !important;
+  --qs-placeholder-foreground: #b4b4bb !important;
+  --qs-divider: #333843 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #656871 !important;
+  --qs-neutral-gray-50: #1e1e2a !important;
+  --qs-tertiary-background: #1e1e2a !important;
+  --qs-action-hover: #1b232d !important;
+  --qs-primary-default: #8575ff !important;
+  --qs-primary-dark: #d2ccff !important;
+  --qs-primary-medium: #b2a8ff !important;
+  --qs-primary-light: #1b0051 !important;
+  --qs-primary-inverse: #06080b !important;
+  --qs-success-default: #2bb534 !important;
+  --qs-success-dark: #aeffa8 !important;
+  --qs-success-light: #001708 !important;
+  --qs-error-default: #ff7a7a !important;
+  --qs-error-dark: #ffe0e0 !important;
+  --qs-warning-default: #ffe347 !important;
+  --qs-warning-dark: #fffbbd !important;
+  --qs-warning-light: #271a00 !important;
+  --qs-info-default: #42b4ff !important;
+  --qs-info-dark: #b8e7ff !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #1b0051 !important;
+  --qs-action-active-hover: #35009e !important;
+  --qs-action-disabled: #1b232d !important;
+  --qs-active-border: #8575ff !important;
+  --qs-application-navbar: #8575ff !important;
+  --qs-application-navbar-dark: #d2ccff !important;
+  --qs-application-navbar-foreground: #06080b !important;
+  --qs-application-navbar-light: #1b0051 !important;
+  --qs-automation-dark: #ffccf8 !important;
+  --qs-automation-default: #ff57e9 !important;
+  --qs-automation-light: #1a0015 !important;
+  --qs-automation-medium: #d600ba !important;
+  --qs-automation-soft: #660052 !important;
+  --qs-avatar-blue-bg: #000e23 !important;
+  --qs-avatar-blue-fg: #b8e7ff !important;
+  --qs-avatar-fuchsia-bg: #19001d !important;
+  --qs-avatar-fuchsia-fg: #f8c7ff !important;
+  --qs-avatar-green-bg: #001708 !important;
+  --qs-avatar-green-fg: #aeffa8 !important;
+  --qs-avatar-neutral-bg: #333843 !important;
+  --qs-avatar-neutral-fg: #f9f9fb !important;
+  --qs-avatar-orange-bg: #2b0a00 !important;
+  --qs-avatar-orange-fg: #ffc0ad !important;
+  --qs-avatar-pink-bg: #1a0015 !important;
+  --qs-avatar-pink-fg: #ffccf8 !important;
+  --qs-avatar-primary-bg: #1b0051 !important;
+  --qs-avatar-primary-fg: #d2ccff !important;
+  --qs-avatar-red-bg: #370000 !important;
+  --qs-avatar-red-fg: #ffe0e0 !important;
+  --qs-avatar-violet-bg: #180030 !important;
+  --qs-avatar-violet-fg: #e8d1ff !important;
+  --qs-avatar-yellow-bg: #271a00 !important;
+  --qs-avatar-yellow-fg: #fffbbd !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #06080b !important;
+  --qs-brand-foreground: #f9f9fb !important;
+  --qs-brand-navbar: #f9f9fb !important;
+  --qs-brand-navbar-dark: #fff !important;
+  --qs-brand-navbar-foreground: #06080b !important;
+  --qs-brand-navbar-light: #333843 !important;
+  --qs-coachmark: #42b4ff !important;
+  --qs-connection-dark: #ffc0ad !important;
+  --qs-connection-default: #ff6a3d !important;
+  --qs-connection-light: #2b0a00 !important;
+  --qs-connection-soft: #661800 !important;
+  --qs-content-inverse: #dedee3 !important;
+  --qs-content-inverse-active: #f9f9fb !important;
+  --qs-contrast-foreground: #f9f9fb !important;
+  --qs-control-selected-bg: #8575ff !important;
+  --qs-control-selected-hover-bg: #d2ccff !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #6366f1 !important;
+  --qs-data-categorical-02: #f59e0b !important;
+  --qs-data-categorical-03: #06b6d4 !important;
+  --qs-data-categorical-04: #a78bfa !important;
+  --qs-data-categorical-05: #22c55e !important;
+  --qs-data-categorical-06: #0284c7 !important;
+  --qs-data-categorical-07: #e879f9 !important;
+  --qs-data-categorical-08: #a3e635 !important;
+  --qs-data-categorical-09: #60a5fa !important;
+  --qs-data-categorical-10: #f9a8d4 !important;
+  --qs-data-categorical-11: #f97316 !important;
+  --qs-data-categorical-12: #5eead4 !important;
+  --qs-data-categorical-other: #a3a3a3 !important;
+  --qs-data-divergent-negative: #fb923c !important;
+  --qs-data-divergent-positive: #818cf8 !important;
+  --qs-data-divergent-red-green-negative: #f87171 !important;
+  --qs-data-divergent-red-green-positive: #4ade80 !important;
+  --qs-data-missing: #404040 !important;
+  --qs-data-sentiment-neutral: #a3a3a3 !important;
+  --qs-data-sentiment-warning: #ffe347 !important;
+  --qs-data-sequential-duochromatic-high: #6366f1 !important;
+  --qs-data-sequential-duochromatic-low: #ddd6fe !important;
+  --qs-data-sequential-monochromatic-high: #818cf8 !important;
+  --qs-default-badge: #656871 !important;
+  --qs-default-badge-dot: #b4b4bb !important;
+  --qs-dimension: #8575ff !important;
+  --qs-dimension-experimental: #8575ff !important;
+  --qs-dimension-experimental-foreground: #8575ff !important;
+  --qs-dimension-foreground: #06080b !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #333843 !important;
+  --qs-disabled-foreground: #656871 !important;
+  --qs-divider-light: #1b232d !important;
+  --qs-error-active-border: #ff7a7a !important;
+  --qs-error-border: #370000 !important;
+  --qs-error-foreground: #ff7a7a !important;
+  --qs-error-inverse: #06080b !important;
+  --qs-error-light: #370000 !important;
+  --qs-error-medium: #ff9e9e !important;
+  --qs-error-soft: #700000 !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #1a0015 !important;
+  --qs-gradient-automation-medium-stop: #d600ba !important;
+  --qs-gradient-automation-stop: #ff57e9 !important;
+  --qs-gradient-connection-light-stop: #2b0a00 !important;
+  --qs-gradient-connection-stop: #ff6a3d !important;
+  --qs-gradient-insight-light-stop: #19001d !important;
+  --qs-gradient-insight-stop: #ec70ff !important;
+  --qs-gradient-visualization-light-stop: #180030 !important;
+  --qs-gradient-visualization-stop: #bf80ff !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #06080b, transparent 60%) !important;
+  --qs-hover-border: #dedee3 !important;
+  --qs-info-inverse: #06080b !important;
+  --qs-info-light: #000e23 !important;
+  --qs-info-medium: #75cfff !important;
+  --qs-info-soft: #002a66 !important;
+  --qs-insight-dark: #f8c7ff !important;
+  --qs-insight-default: #ec70ff !important;
+  --qs-insight-light: #19001d !important;
+  --qs-insight-soft: #590066 !important;
+  --qs-main-foreground: #f9f9fb !important;
+  --qs-main-secondary-foreground: #b4b4bb !important;
+  --qs-measure: #2bb534 !important;
+  --qs-measure-experimental: #ffe347 !important;
+  --qs-measure-experimental-foreground: #ffe347 !important;
+  --qs-measure-foreground: #06080b !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #fff !important;
+  --qs-neutral-dark: #dedee3 !important;
+  --qs-neutral-deep: #b4b4bb !important;
+  --qs-neutral-default: #333843 !important;
+  --qs-neutral-light: #1b232d !important;
+  --qs-neutral-lightest: #131920 !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #f9f9fb !important;
+  --qs-neutral-white: #06080b !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: #1b232d !important;
+  --qs-primary-inverse-foreground: #06080b !important;
+  --qs-primary-soft: #35009e !important;
+  --qs-progress-active: #8575ff !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #333843 !important;
+  --qs-secondary-dark: #656871 !important;
+  --qs-secondary-light: #1b232d !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #06080b !important;
+  --qs-success-medium: #62ff57 !important;
+  --qs-success-soft: #00471e !important;
+  --qs-tag-default: #333843 !important;
+  --qs-tag-soft-border: #656871 !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #e8d1ff !important;
+  --qs-visualization-default: #bf80ff !important;
+  --qs-visualization-light: #180030 !important;
+  --qs-visualization-soft: #45008a !important;
+  --qs-warning-experimental: #ffe347 !important;
+  --qs-warning-experimental-light: #271a00 !important;
+  --qs-warning-experimental-light-foreground: #271a00 !important;
+  --qs-warning-inverse: #fffbbd !important;
+  --qs-warning-medium: #fef571 !important;
+  --qs-warning-soft: #855900 !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>步行记录 App · Material 3 高保真界面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0">
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
+<style>
+:root{
+  --page-primary:#3B6939; --page-on-primary:#FFFFFF;
+  --page-primary-container:#BCF0B4; --page-on-primary-container:#002204;
+  --page-primary-tint:#A9C9A1;
+  --page-secondary-container:#D5E8CF; --page-on-secondary-container:#101F10;
+  --page-tertiary:#38656A; --page-tertiary-container:#BCEBF0; --page-on-tertiary-container:#002023;
+  --page-error:#BA1A1A; --page-error-container:#FFDAD6; --page-on-error-container:#410002;
+  --page-surface:#F8FBF1; --page-sc-lowest:#FFFFFF; --page-sc-low:#F2F5EB; --page-sc:#ECEFE6;
+  --page-sc-high:#E6E9E0; --page-sc-highest:#E1E4DA;
+  --page-on-surface:#191D17; --page-on-surface-variant:#424940;
+  --page-outline:#72796F; --page-outline-variant:#C2C8BD;
+  --page-inverse-surface:#2E322C; --page-inverse-on-surface:#EFF2E8; --page-inverse-primary:#A1D399;
+  --page-canvas:#E9ECE4;
+  --page-font:'Roboto Flex','Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page-canvas);color:var(--page-on-surface);font-family:var(--page-font);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none;overflow:hidden;max-width:1.2em}
+.ms.f{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.num{font-variant-numeric:tabular-nums}
+small{font-size:12px;font-weight:400;color:var(--page-on-surface-variant);margin-left:3px}
+
+/* ---------- Document layout ---------- */
+.wrap{max-width:1340px;margin:0 auto;padding:56px 40px 96px}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:end}
+.meta{font-size:14px;color:var(--page-on-surface-variant);margin-bottom:18px}
+h1{font-size:clamp(32px,4.6vw,60px);line-height:1.08;font-weight:600;letter-spacing:-.025em;max-width:16ch}
+.lead{font-size:17px;line-height:1.65;color:var(--page-on-surface-variant);margin-top:22px;max-width:58ch}
+.sys{background:var(--page-surface);border-radius:28px;padding:24px 24px 20px}
+.sys h3{font-size:14px;font-weight:500;color:var(--page-on-surface-variant);margin-bottom:12px}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.sw div{border-radius:12px;height:64px;padding:8px 10px;font-size:11px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font-weight:500;font-size:12px}
+.type{display:flex;gap:24px;align-items:baseline;border-top:1px solid var(--page-outline-variant);padding-top:16px;flex-wrap:wrap}
+.type .big{font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.type p{font-size:13px;color:var(--page-on-surface-variant);line-height:1.55;flex:1;min-width:180px}
+.sec{margin-top:96px;scroll-margin-top:24px}
+.sec-head{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;margin-bottom:36px;align-items:start}
+.sec-head h2{font-size:28px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.sec-head p{color:var(--page-on-surface-variant);line-height:1.7;font-size:15px;max-width:68ch}
+.sec-head p + p{margin-top:8px}
+.row{display:flex;gap:48px 44px;flex-wrap:wrap;align-items:flex-start}
+.shot{display:flex;flex-direction:column;gap:22px;min-width:0}
+.cap{font-size:14px;color:var(--page-on-surface-variant);max-width:360px;line-height:1.55;padding-left:4px}
+.cap b{color:var(--page-on-surface);font-weight:600;display:block;margin-bottom:3px;font-size:15px}
+
+/* ---------- Phone frame ---------- */
+.phone{width:360px;height:760px;border-radius:44px;background:var(--page-surface);position:relative;overflow:hidden;flex:none;isolation:isolate;
+  box-shadow:0 0 0 9px #191C18,0 0 0 10px #42473F,0 34px 60px -24px rgba(20,32,20,.45);margin:10px}
+.sb{position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:6px 28px 0;font-size:14px;font-weight:500;z-index:70;pointer-events:none}
+.sb .ic{display:flex;gap:3px;align-items:center}.sb .ms{font-size:16px}
+.sb::after{content:'';position:absolute;left:50%;top:13px;width:12px;height:12px;border-radius:50%;background:#111;transform:translateX(-50%)}
+.gesture{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:108px;height:4px;border-radius:2px;background:var(--page-on-surface);opacity:.8;z-index:80;pointer-events:none}
+.screen{position:absolute;inset:0;padding-top:40px;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;min-height:0}
+.scroll::-webkit-scrollbar{display:none}
+
+/* nav bar */
+.navbar{height:96px;flex:none;background:var(--page-sc);display:flex;justify-content:space-around;padding:12px 8px 28px;z-index:20}
+.navbar.abs{position:absolute;left:0;right:0;bottom:0}
+.nav-i{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;font-size:12px;font-weight:500;color:var(--page-on-surface-variant);border:0;background:none;cursor:pointer}
+.nav-i .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+.nav-i:hover .pill{background:rgba(25,29,23,.06)}
+.nav-i.on{color:var(--page-on-surface)}
+.nav-i.on .pill{background:var(--page-secondary-container);color:var(--page-on-secondary-container)}
+.nav-i.on .ms{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+
+/* top app bar */
+.tab{height:64px;display:flex;align-items:center;padding:0 4px 0 16px;gap:2px;flex:none}
+.tab.back{padding-left:4px}
+.tab h3{flex:1;font-size:22px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:0;background:none;color:var(--page-on-surface-variant);cursor:pointer;flex:none}
+.icon-btn:hover{background:rgba(25,29,23,.08)}
+.icon-btn.on-s{color:var(--page-on-surface)}
+
+/* chips / buttons / segmented */
+.chips{display:flex;gap:8px;padding:4px 16px 12px;overflow-x:auto;scrollbar-width:none;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--page-outline-variant);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--page-on-surface-variant);background:transparent;white-space:nowrap;cursor:pointer;flex:none}
+.chip.ic{padding-left:8px}
+.chip .ms{font-size:18px}
+.chip.sel{background:var(--page-secondary-container);border-color:transparent;color:var(--page-on-secondary-container)}
+.chip.elev{background:var(--page-sc-lowest);border-color:transparent;color:var(--page-on-surface);box-shadow:0 1px 3px 1px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.2)}
+.btn{height:40px;padding:0 24px;border-radius:20px;border:0;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;cursor:pointer;justify-content:center;white-space:nowrap}
+.btn .ms{font-size:18px}
+.btn.filled{background:var(--page-primary);color:var(--page-on-primary)}
+.btn.tonal{background:var(--page-secondary-container);color:var(--page-on-secondary-container)}
+.btn.text{background:none;color:var(--page-primary);padding:0 12px}
+.btn.text.err{color:var(--page-error)}
+.btn.outlined{background:none;border:1px solid var(--page-outline);color:var(--page-primary)}
+.btn.err-filled{background:var(--page-error);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.seg{display:flex;height:40px;border:1px solid var(--page-outline);border-radius:20px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;font-size:14px;font-weight:500;color:var(--page-on-surface);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 12px}
+.seg button+button{border-left:1px solid var(--page-outline)}
+.seg button.on{background:var(--page-secondary-container);color:var(--page-on-secondary-container)}
+.seg .ms{font-size:18px;display:none}
+.seg button.on .ms{display:inline-block}
+.seg.sm{height:32px}
+.seg.sm button{font-size:13px;padding:0 10px}
+
+/* ---------- Map ---------- */
+.map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.trk-case{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.trk{fill:none;stroke:var(--page-primary);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.acc{fill:var(--page-primary);fill-opacity:.13;stroke:var(--page-primary);stroke-opacity:.28;stroke-width:1}
+.me{fill:var(--page-primary)}
+.halo{fill:#fff}
+.start{fill:#fff;stroke:var(--page-primary);stroke-width:3.5}
+.endpt{fill:var(--page-tertiary);stroke:#fff;stroke-width:3}
+.pmk{fill:var(--page-sc-lowest);stroke:var(--page-outline);stroke-width:1.5}
+.pmk-bar{fill:var(--page-on-surface-variant)}
+
+.searchbar{position:absolute;top:50px;left:16px;right:16px;height:56px;border-radius:28px;background:var(--page-sc-high);display:flex;align-items:center;gap:14px;padding:0 6px 0 18px;z-index:10;box-shadow:0 1px 3px 1px rgba(0,0,0,.1)}
+.searchbar>.ms{color:var(--page-primary)}
+.sbt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.sbt b{font-size:16px;font-weight:500}.sbt span{font-size:12px;color:var(--page-on-surface-variant)}
+.mapchips{position:absolute;top:118px;left:16px;display:flex;gap:8px;z-index:10}
+.map-fabs{position:absolute;right:16px;display:flex;flex-direction:column;gap:12px;z-index:12}
+.sfab{width:48px;height:48px;border-radius:16px;border:0;background:var(--page-sc-high);color:var(--page-on-surface-variant);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px 1px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.2)}
+.sfab.pri{color:var(--page-primary)}
+
+/* live overlay */
+.overlay{position:absolute;top:48px;left:12px;right:12px;background:var(--page-sc-lowest);border-radius:28px;padding:14px 20px 16px;z-index:10;box-shadow:0 2px 6px 2px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.18)}
+.ov-top{display:flex;align-items:center;gap:8px}
+.ov-top .sp{flex:1}
+.status{height:28px;border-radius:14px;padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500}
+.status.rec{background:var(--page-error-container);color:var(--page-on-error-container)}
+.status.paused{background:var(--page-sc-highest);color:var(--page-on-surface-variant)}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:var(--page-error);display:inline-block}
+.status.paused .rec-dot{background:var(--page-outline);border-radius:2px}
+.mini{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--page-on-surface-variant)}
+.mini .ms{font-size:16px}
+.mini.mic{color:var(--page-tertiary);font-weight:500}
+.ov-main{display:flex;align-items:flex-end;gap:6px;margin-top:6px}
+.bignum{font-size:68px;font-weight:500;letter-spacing:-.035em;line-height:1;font-variation-settings:'opsz' 144}
+.bigunit{font-size:20px;color:var(--page-on-surface-variant);margin-bottom:9px}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;padding-top:12px;border-top:1px solid var(--page-outline-variant)}
+.ov-grid>div+div{padding-left:14px;border-left:1px solid var(--page-outline-variant)}
+.ov-grid .l{font-size:12px;color:var(--page-on-surface-variant);display:block;margin-bottom:2px}
+.ov-grid .v{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.ov-grid small{font-size:11px;margin-left:2px}
+.overlay.compact{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 12px;border-radius:24px}
+.overlay.compact .cv{font-size:20px;font-weight:500}
+.overlay.compact .cv small{font-size:11px}
+
+/* bottom sheet */
+.sheet{position:absolute;left:0;right:0;background:var(--page-sc-low);border-radius:28px 28px 0 0;z-index:15;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.handle{width:32px;height:4px;border-radius:2px;background:var(--page-on-surface-variant);opacity:.4;margin:14px auto 6px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;padding:6px 36px 0}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--page-on-surface-variant);min-width:60px}
+.side .b{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;border:0;cursor:pointer}
+.side.main{font-size:13px;color:var(--page-on-surface)}
+.b.stop{background:var(--page-error-container);color:var(--page-on-error-container)}
+.b.neutral{background:var(--page-sc-highest);color:var(--page-on-surface-variant)}
+.fab-l{width:96px;height:96px;border-radius:28px;background:var(--page-primary-container);color:var(--page-on-primary-container);border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 8px 3px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.25);transition:border-radius .25s ease-in-out,background .25s}
+.fab-l .ms{font-size:40px}
+.fab-l.primary{background:var(--page-primary);color:var(--page-on-primary)}
+.fab-l.resume{border-radius:48px;background:var(--page-primary);color:#fff}
+.peek{display:flex;justify-content:center;align-items:center;gap:14px;font-size:13px;color:var(--page-on-surface-variant);padding:14px 16px 12px}
+.peek .up{display:inline-flex;align-items:center;color:var(--page-primary);font-weight:500}
+.peek .up .ms{font-size:18px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 16px 10px}
+.mt{background:var(--page-sc-lowest);border-radius:16px;padding:11px 14px 12px;min-width:0}
+.mt .l{font-size:12px;color:var(--page-on-surface-variant);display:flex;align-items:center;gap:6px}
+.mt .l .ms{font-size:16px;color:var(--page-primary)}
+.mt .v{font-size:24px;font-weight:500;margin-top:4px;letter-spacing:-.01em}
+.mt .n{font-size:11px;color:var(--page-on-surface-variant);margin-top:3px;line-height:1.35}
+.mt .bars{display:flex;gap:2px;align-items:flex-end;height:16px;margin-top:6px}
+.mt .bars i{flex:1;background:var(--page-tertiary);opacity:.55;border-radius:1px}
+.sheet-foot{display:flex;gap:8px;padding:4px 16px 14px}
+
+/* dialog */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.36);z-index:50}
+.dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-48%);background:var(--page-sc-high);border-radius:28px;padding:24px 24px 20px;z-index:60}
+.dialog.static{position:relative;left:auto;right:auto;top:auto;transform:none;width:312px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.d-ic{display:flex;justify-content:center;color:var(--page-primary)}
+.d-ic.err{color:var(--page-error)}
+.dialog h4{font-size:24px;font-weight:400;line-height:32px;text-align:center;margin:14px 0 14px}
+.dialog p{font-size:14px;line-height:21px;color:var(--page-on-surface-variant)}
+.d-sum{display:flex;justify-content:space-between;background:var(--page-sc-lowest);border-radius:12px;padding:12px 14px;margin:14px 0 0}
+.d-sum div{display:flex;flex-direction:column;font-size:12px;color:var(--page-on-surface-variant);gap:2px}
+.d-sum b{font-size:18px;font-weight:500;color:var(--page-on-surface)}
+.d-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+
+/* ---------- History ---------- */
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;padding:8px 20px 10px}
+.grp-h span:first-child{font-size:14px;font-weight:500;color:var(--page-primary)}
+.grp-h span:last-child{font-size:12px;color:var(--page-on-surface-variant)}
+.rec{display:flex;gap:14px;padding:10px 12px 10px 10px;background:var(--page-sc-low);border-radius:16px;align-items:center;position:relative}
+.rec-w{margin:0 12px 8px;border-radius:16px;position:relative;overflow:hidden}
+.rec-w.swiped{background:var(--page-error)}
+.rec-w.swiped .rec{transform:translateX(-96px);box-shadow:4px 0 10px rgba(0,0,0,.12)}
+.del{position:absolute;right:0;top:0;bottom:0;width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:12px;gap:4px}
+.thumb{width:76px;height:76px;border-radius:12px;flex:none;display:block;background:var(--page-sc)}
+.thumb .tc{fill:none;stroke:#fff;stroke-width:6px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.thumb .tt{fill:none;stroke:var(--page-primary);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.thumb .ts{fill:#fff;stroke:var(--page-primary);stroke-width:2px;vector-effect:non-scaling-stroke}
+.rec .m{flex:1;min-width:0}
+.rec .d{font-size:12px;color:var(--page-on-surface-variant)}
+.rec .t{font-size:16px;font-weight:500;margin:2px 0 7px;display:flex;align-items:center;gap:6px}
+.badge{font-size:11px;font-weight:500;height:20px;padding:0 8px;border-radius:6px;background:var(--page-tertiary-container);color:var(--page-on-tertiary-container);display:inline-flex;align-items:center}
+.rec .st{display:flex;gap:12px;font-size:12px;color:var(--page-on-surface-variant);align-items:baseline}
+.rec .st b{font-weight:500;font-size:15px;color:var(--page-on-surface)}
+.rec .more{color:var(--page-on-surface-variant);align-self:flex-start;margin-top:-2px}
+
+/* ---------- Detail ---------- */
+.dmap{position:relative;height:300px;flex:none;overflow:hidden}
+.dmap .map{position:absolute}
+.dmap-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.legend{background:var(--page-sc-lowest);border-radius:12px;padding:8px 10px;font-size:11px;color:var(--page-on-surface-variant);box-shadow:0 1px 3px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:5px;min-width:118px}
+.legend .ramp{height:6px;border-radius:3px}
+.legend .ends{display:flex;justify-content:space-between}
+.mapseg{background:var(--page-sc-lowest);border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.mapseg .seg{border-color:var(--page-outline-variant)}
+.play{display:flex;align-items:center;gap:12px;padding:10px 16px 8px 12px;background:var(--page-sc-low)}
+.pbtn{width:40px;height:40px;border-radius:12px;border:0;background:var(--page-primary);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+input[type=range]{flex:1;accent-color:var(--page-primary);min-width:0;height:4px;cursor:pointer}
+.pread{font-size:12px;color:var(--page-on-surface-variant);width:92px;text-align:right;flex:none}
+.dline{font-size:13px;color:var(--page-on-surface-variant);padding:12px 20px 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dline .ms{font-size:16px}
+.kstat{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;padding:8px 20px 14px;gap:6px}
+.kstat div{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--page-on-surface-variant);min-width:0}
+.kstat b{font-size:19px;font-weight:500;color:var(--page-on-surface);letter-spacing:-.01em;white-space:nowrap}
+.kstat div:first-child b{font-size:28px;line-height:1;margin-top:-4px}
+.ctitle{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 2px}
+.ctitle h5{font-size:14px;font-weight:500}
+.ctitle span{font-size:11px;color:var(--page-on-surface-variant)}
+.chart{margin:0 8px}
+.note{font-size:11px;color:var(--page-on-surface-variant);padding:2px 20px 0;line-height:1.5}
+
+/* ---------- Stats ---------- */
+.seg-wrap{padding:0 16px}
+.period{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 0}
+.period span{font-size:16px;font-weight:500}
+.hero{padding:0 20px 8px}
+.hero .v{font-size:60px;font-weight:500;letter-spacing:-.035em;line-height:1.05;font-variation-settings:'opsz' 144}
+.hero .v small{font-size:20px;margin-left:4px}
+.hero .s{font-size:13px;color:var(--page-on-surface-variant);margin-top:4px}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px 4px;gap:8px}
+.sec-t h5{font-size:14px;font-weight:500}
+.sec-t span{font-size:12px;color:var(--page-on-surface-variant);text-align:right}
+.cal{margin:4px 16px 0;background:var(--page-sc-low);border-radius:16px;padding:12px 12px 10px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-g .wd{font-size:11px;color:var(--page-on-surface-variant);text-align:center;padding-bottom:2px}
+.cal-g .c{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:500}
+.cal-g .c.fut{color:var(--page-outline-variant);font-weight:400}
+.cal-g .c.today{box-shadow:0 0 0 2px var(--page-on-surface)}
+.cal-leg{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--page-on-surface-variant);margin-top:8px}
+.cal-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;margin:10px 16px 20px;border-top:1px solid var(--page-outline-variant)}
+.sgrid>div{padding:11px 4px 12px;border-bottom:1px solid var(--page-outline-variant);min-width:0}
+.sgrid>div:nth-child(odd){padding-right:12px;border-right:1px solid var(--page-outline-variant)}
+.sgrid>div:nth-child(even){padding-left:16px}
+.sgrid .l{font-size:12px;color:var(--page-on-surface-variant)}
+.sgrid .v{font-size:20px;font-weight:500;margin-top:2px}
+.sgrid .n{font-size:11px;color:var(--page-on-surface-variant);margin-top:1px}
+.mini-legend{display:flex;gap:14px;font-size:11px;color:var(--page-on-surface-variant);padding:0 20px}
+.mini-legend span{display:inline-flex;align-items:center;gap:5px}
+.mini-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.mini-legend i.ln{height:2px;width:14px;border-radius:1px}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--page-outline-variant)}
+.srow .ms{color:var(--page-primary);font-size:20px}
+.srow .tx{flex:1;font-size:14px}
+.srow .tx span{display:block;font-size:12px;color:var(--page-on-surface-variant)}
+.srow b{font-size:15px;font-weight:500}
+
+/* ---------- Settings ---------- */
+.sub{font-size:14px;font-weight:500;color:var(--page-primary);padding:18px 20px 6px}
+.li{display:flex;align-items:center;gap:16px;padding:10px 20px 10px 16px;min-height:56px}
+.li .lic{width:24px;color:var(--page-on-surface-variant);flex:none;text-align:center}
+.li .tx{flex:1;min-width:0}
+.li .t{font-size:16px;line-height:1.35}
+.li .s{font-size:13px;color:var(--page-on-surface-variant);line-height:1.4;margin-top:1px}
+.li .tr{font-size:14px;color:var(--page-on-surface-variant);white-space:nowrap}
+.li .ok{color:var(--page-primary);display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500}
+.li .ok .ms{font-size:18px}
+.li.danger .t,.li.danger .lic{color:var(--page-error)}
+.profile{margin:4px 16px 0;background:var(--page-sc-low);border-radius:20px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.profile div{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--page-on-surface-variant);gap:2px}
+.profile b{font-size:18px;font-weight:500;color:var(--page-on-surface)}
+.divider{height:1px;background:var(--page-outline-variant);margin:6px 16px}
+.switch{width:52px;height:32px;border-radius:16px;border:2px solid var(--page-outline);background:var(--page-sc-highest);position:relative;flex:none;cursor:pointer;transition:background .2s,border-color .2s}
+.switch::after{content:'';position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--page-outline);transition:all .2s ease-in-out}
+.switch.on{background:var(--page-primary);border-color:var(--page-primary)}
+.switch.on::after{left:22px;top:2px;width:24px;height:24px;background:#fff}
+.li .seg{height:32px}
+.li .seg button{font-size:13px;padding:0 12px}
+
+/* ---------- Onboarding ---------- */
+.ob-t{font-size:26px;line-height:1.3;font-weight:500;margin:14px 0 8px;letter-spacing:-.01em}
+.ob-p{font-size:14px;line-height:1.6;color:var(--page-on-surface-variant)}
+.perm{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--page-outline-variant);align-items:flex-start}
+.perm:last-child{border-bottom:0}
+.perm .pic{width:40px;height:40px;border-radius:12px;background:var(--page-secondary-container);color:var(--page-on-secondary-container);display:grid;place-items:center;flex:none}
+.perm .pic.opt{background:var(--page-tertiary-container);color:var(--page-on-tertiary-container)}
+.perm .pic .ms{font-size:22px}
+.perm .t{font-size:15px;font-weight:500;display:flex;gap:6px;align-items:center}
+.perm .t em{font-style:normal;font-size:11px;font-weight:500;color:var(--page-on-surface-variant);border:1px solid var(--page-outline-variant);border-radius:6px;padding:1px 6px}
+.perm .s{font-size:13px;line-height:1.5;color:var(--page-on-surface-variant);margin-top:2px}
+.ob-foot{flex:none;padding:12px 24px 40px;display:flex;align-items:center;justify-content:space-between;background:var(--page-surface)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--page-outline-variant)}
+.dots i.on{width:22px;background:var(--page-primary)}
+.wbig{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:22px}
+.wbig b{font-size:80px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variation-settings:'opsz' 144}
+.wbig span{font-size:22px;color:var(--page-on-surface-variant)}
+.ruler-w{position:relative;height:64px;margin:12px -24px 0}
+.ruler{position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,var(--page-outline) 0 1px,transparent 1px 12px) 0 0/100% 16px no-repeat,
+             repeating-linear-gradient(90deg,var(--page-on-surface-variant) 0 2px,transparent 2px 60px) 0 0/100% 28px no-repeat;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.ruler span{position:absolute;top:34px;font-size:12px;color:var(--page-on-surface-variant);transform:translateX(-50%)}
+.ruler-ind{position:absolute;left:50%;top:-6px;width:4px;height:44px;border-radius:2px;background:var(--page-primary);transform:translateX(-50%)}
+.tf{position:relative;border:1px solid var(--page-outline);border-radius:4px;height:56px;display:flex;align-items:center;padding:0 16px;font-size:16px;flex:1;min-width:0}
+.tf label{position:absolute;top:-9px;left:12px;background:var(--page-surface);padding:0 4px;font-size:12px;color:var(--page-on-surface-variant)}
+.tf .suf{margin-left:auto;color:var(--page-on-surface-variant);font-size:14px}
+.fl{font-size:12px;color:var(--page-on-surface-variant);margin:18px 0 8px}
+
+/* ---------- Specimens ---------- */
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px}
+.spec{background:#D8DDD2;border-radius:28px;padding:32px 24px 24px;display:flex;flex-direction:column;align-items:center;gap:22px;min-width:0}
+.spec.dark{background:#30352E}
+.spec .cap{align-self:stretch;max-width:none}
+.spec.dark .cap{color:#C2C8BD}
+.spec.dark .cap b{color:#EFF2E8}
+.notif{width:312px;background:#E9EDE4;border-radius:24px;padding:14px 16px 12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.notif .h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--page-on-surface-variant)}
+.notif .h .ai{width:20px;height:20px;border-radius:50%;background:var(--page-primary);color:#fff;display:grid;place-items:center}
+.notif .h .ai .ms{font-size:14px}
+.notif .tt{font-size:15px;font-weight:500;margin-top:8px}
+.notif .bd{font-size:13px;color:var(--page-on-surface-variant);margin-top:2px}
+.notif .acts{display:flex;gap:8px;margin-top:12px}
+.notif .acts .btn{height:36px;padding:0 16px;flex:1}
+.lock-time{font-size:64px;font-weight:300;color:#EFF2E8;letter-spacing:-.02em;line-height:1;text-align:center}
+.lock-date{font-size:14px;color:#C2C8BD;text-align:center;margin-top:6px}
+.snack{width:312px;background:var(--page-inverse-surface);color:var(--page-inverse-on-surface);border-radius:4px;padding:12px 8px 8px 16px;font-size:14px;line-height:1.45;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.snack .row2{display:flex;justify-content:flex-end;gap:4px;margin-top:4px}
+.snack .btn.text{color:var(--page-inverse-primary);height:36px}
+.snack.one{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px}
+.snack.one span{flex:1}
+.msheet{width:312px;background:var(--page-sc-low);border-radius:28px 28px 0 0;padding:0 0 16px;box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+.msheet h4{font-size:18px;font-weight:500;padding:6px 24px 4px}
+.msheet .ms-sub{font-size:13px;color:var(--page-on-surface-variant);padding:0 24px 8px}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--page-on-surface-variant);flex:none;position:relative}
+.radio.on{border-color:var(--page-primary)}
+.radio.on::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--page-primary)}
+.msheet .li{padding:8px 20px;min-height:52px}
+.msheet .li .t{font-size:15px}
+.msheet .li .s{font-size:12px}
+.msheet .go{padding:10px 20px 0;display:flex;gap:8px}
+.msheet .go .btn{flex:1}
+
+@media (prefers-reduced-motion:no-preference){
+  .live .pulse{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{from{transform:scale(.55);opacity:.7}to{transform:scale(2.3);opacity:0}}
+  .live .status.rec .rec-dot{animation:blink 1.4s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.2}}
+}
+@media (max-width:900px){
+  .intro,.sec-head{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:520px){
+  .wrap{padding:32px 16px 64px}
+  .phone{zoom:.86}
+  .specs{grid-template-columns:minmax(0,1fr)}
+  .spec{padding:24px 12px}
+  .dialog.static,.notif,.snack,.msheet{width:100%;max-width:312px}
+}
+</style>
+</head>
+<body>
+
+<!-- Shared map geometry (Shibuya / Harajuku style city grid) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="mapbase">
+      <rect x="-140" y="-140" width="700" height="1300" fill="#E6EBE0"></rect>
+      <g id="blocks" fill="#DAE0D2"></g>
+      <path d="M10 290 L170 262 L196 352 L150 462 L28 446 Z" fill="#C7E0BB"></path>
+      <path d="M262 572 L372 550 L386 652 L280 668 Z" fill="#C7E0BB"></path>
+      <g fill="none" stroke="#F4F7EF" stroke-width="2.5" stroke-dasharray="1 0" stroke-linecap="round">
+        <path d="M160 455 L130 420 L106 385 L96 345 L118 318 L160 300"></path>
+        <path d="M40 440 C70 400 50 360 96 345"></path>
+        <path d="M150 462 C160 400 180 360 170 300"></path>
+      </g>
+      <path d="M-140 650 C0 606 100 672 200 642 S340 562 540 606" fill="none" stroke="#B4D4DC" stroke-width="20"></path>
+      <g fill="none" stroke-linecap="round">
+        <g stroke="#FFFFFF" stroke-width="6">
+          <path d="M50 -140 L92 1140"></path><path d="M-140 100 L540 52"></path><path d="M120 -140 L140 262"></path>
+          <path d="M296 -140 L322 1140"></path><path d="M196 379 L540 366"></path><path d="M120 474 L250 466"></path>
+          <path d="M-140 770 L540 742"></path><path d="M380 -140 L420 1140"></path><path d="M-140 900 L540 880"></path>
+          <path d="M-140 -40 L540 -80"></path>
+        </g>
+        <g stroke="#D2D8CB" stroke-width="15">
+          <path d="M-140 222 L540 145"></path><path d="M200 -140 L246 1140"></path><path d="M-140 548 L540 520"></path>
+        </g>
+        <g stroke="#FFFFFF" stroke-width="12">
+          <path d="M-140 222 L540 145"></path><path d="M200 -140 L246 1140"></path><path d="M-140 548 L540 520"></path>
+        </g>
+      </g>
+      <rect x="128" y="226" width="34" height="12" rx="3" fill="#C9CFC2"></rect>
+      <g font-family="'Roboto Flex','Noto Sans SC',sans-serif" fill="#6B7468" font-size="11">
+        <text x="40" y="392" font-size="13" fill="#4C7746" font-weight="500">代々木公園</text>
+        <text transform="translate(236 612) rotate(88)">明治通り</text>
+        <text transform="translate(300 150) rotate(-6.5)">表参道</text>
+        <text x="40" y="626" fill="#5E8792">渋谷川</text>
+        <text x="330" y="300" font-size="12" letter-spacing="2">神宮前</text>
+        <text x="122" y="220" font-size="10">原宿駅</text>
+        <text x="282" y="620" fill="#4C7746">宮下公園</text>
+        <text transform="translate(-20 538) rotate(-2.4)">渋谷区道</text>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<template id="t-recmap">
+  <svg class="map" viewBox="-59 -70 443 935" preserveAspectRatio="xMidYMid slice">
+    <use href="#mapbase"></use>
+    <path class="trk-case" d="M223 498 L222 470 L196 466 L160 455 L130 420 L106 385 L96 345 L118 318 L160 300"></path>
+    <path class="trk-case" d="M174 297 L215 290 L214 252"></path>
+    <path class="trk" d="M223 498 L222 470 L196 466 L160 455 L130 420 L106 385 L96 345 L118 318 L160 300"></path>
+    <path class="trk" d="M174 297 L215 290 L214 252"></path>
+    <circle class="start" cx="223" cy="498" r="7"></circle>
+    <g transform="translate(167 282)"><circle class="pmk" r="9"></circle><rect class="pmk-bar" x="-3.6" y="-4" width="2.4" height="8" rx="1"></rect><rect class="pmk-bar" x="1.2" y="-4" width="2.4" height="8" rx="1"></rect></g>
+    <circle class="pulse acc" cx="214" cy="252" r="20"></circle>
+    <circle class="acc" cx="214" cy="252" r="26"></circle>
+    <circle class="halo" cx="214" cy="252" r="11"></circle><circle class="me" cx="214" cy="252" r="8"></circle>
+  </svg>
+</template>
+
+<div class="wrap">
+
+  <!-- ============ Intro ============ -->
+  <header class="intro">
+    <div>
+      <div class="meta">基于《步行记录 App 设计文档 v0.1》· Material 3 · Android 尺寸 360 × 760 dp</div>
+      <h1>地图占满屏幕，数字浮在上面，按钮留给拇指</h1>
+      <p class="lead">这一版覆盖文档 7.2 节列出的六类页面，以及 7.3 节的关键交互：结束确认、过短提示、异常恢复。所有示例数据都是同一个人在渋谷一带 12 月的步行记录，前后一致，可以直接拿来对数。卡路里、气温、噪音三项按文档要求标注了「估算」「区域数据」「仅供参考」。</p>
+    </div>
+    <div class="sys">
+      <h3>配色角色（种子色 #4C8C5A 生成的浅色方案）</h3>
+      <div class="sw">
+        <div style="background:var(--page-primary);color:#fff"><b>Primary</b>#3B6939</div>
+        <div style="background:var(--page-primary-container);color:var(--page-on-primary-container)"><b>Primary container</b>#BCF0B4</div>
+        <div style="background:var(--page-tertiary);color:#fff"><b>Tertiary</b>#38656A</div>
+        <div style="background:var(--page-error-container);color:var(--page-on-error-container)"><b>Error container</b>#FFDAD6</div>
+        <div style="background:var(--page-secondary-container);color:var(--page-on-secondary-container)"><b>Secondary cont.</b>#D5E8CF</div>
+        <div style="background:var(--page-sc-low);color:var(--page-on-surface-variant);box-shadow:inset 0 0 0 1px var(--page-outline-variant)"><b>Surface cont. low</b>#F2F5EB</div>
+        <div style="background:var(--page-sc-highest);color:var(--page-on-surface-variant)"><b>Surface cont. highest</b>#E1E4DA</div>
+        <div style="background:var(--page-inverse-surface);color:var(--page-inverse-on-surface)"><b>Inverse surface</b>#2E322C</div>
+      </div>
+      <div class="type">
+        <span class="big num">4.82<small style="font-size:16px">km</small></span>
+        <p>数字用 Roboto Flex（opsz 144 做大号读数，等宽数字），中文用 Noto Sans SC。图标为 Material Symbols Rounded，选中态切换为实心。</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 1. Record ============ -->
+  <section class="sec" id="s-record">
+    <div class="sec-head">
+      <h2>记录页：读数在上，控制在下，中间只留地图</h2>
+      <div>
+        <p>顶部浮层只放文档要求的四项：距离、时长、当前速度、配速，距离用最大字号，走路时瞄一眼就能读到。底部面板是开始 / 暂停 / 结束三个按钮，暂停是 96 dp 的大 FAB，结束按钮放在左侧并用错误色，和暂停拉开距离，减少误触。</p>
+        <p>上拉面板展开海拔、气温、噪音、步频、卡路里。暂停后轨迹断开，不连线，断点用暂停标记表示。开启噪音采集时，浮层持续显示「噪音采集中」。</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="shot">
+        <div class="phone" data-time="18:11">
+          <svg class="map" viewBox="-20 60 400 844" preserveAspectRatio="xMidYMid slice">
+            <use href="#mapbase"></use>
+            <circle class="pulse acc" cx="223" cy="498" r="20"></circle>
+            <circle class="acc" cx="223" cy="498" r="34"></circle>
+            <circle class="halo" cx="223" cy="498" r="11"></circle><circle class="me" cx="223" cy="498" r="8"></circle>
+          </svg>
+          <div class="searchbar"><span class="ms f">directions_walk</span><div class="sbt"><b class="num">今天已走 1.20 km</b><span>1 次 · 58 kcal（估算）</span></div><button class="icon-btn" aria-label="设置"><span class="ms">settings</span></button></div>
+          <div class="mapchips"><span class="chip elev ic"><span class="ms">partly_cloudy_day</span>9°C 渋谷区</span><span class="chip elev ic"><span class="ms f" style="color:var(--page-primary)">gps_fixed</span>GPS ±6 m</span></div>
+          <div class="map-fabs" style="bottom:310px"><button class="sfab" aria-label="图层"><span class="ms">layers</span></button><button class="sfab pri" aria-label="定位"><span class="ms f">my_location</span></button></div>
+          <div class="sheet" style="bottom:96px">
+            <div class="handle"></div>
+            <div class="ctrl">
+              <div class="side"><button class="b neutral"><span class="ms">tune</span></button>标准模式</div>
+              <div class="side main"><button class="fab-l primary" aria-label="开始"><span class="ms f">play_arrow</span></button>开始步行</div>
+              <div class="side"><button class="b neutral"><span class="ms">mic_off</span></button>噪音 关</div>
+            </div>
+            <div class="peek">定位每 1~2 秒 · 气温 开 · 仅本地存储</div>
+          </div>
+          <nav class="navbar abs" data-active="record"></nav>
+        </div>
+        <div class="cap"><b>待开始</b>搜索栏位置换成今日汇总，右上角进入设置。GPS 精度和当前气温先展示出来，用户出发前就知道信号好不好。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone" data-time="18:40" id="p-rec">
+          <div data-tpl="t-recmap"></div>
+          <div class="overlay">
+            <div class="ov-top"><span class="status rec" id="recStatus"><i class="rec-dot"></i><span id="recStatusTx">记录中</span></span><span class="mini mic"><span class="ms f">mic</span>噪音采集中</span><span class="sp"></span><span class="mini"><span class="ms f">gps_fixed</span>±5 m</span></div>
+            <div class="ov-main"><span class="bignum num" id="rDist">2.36</span><span class="bigunit">km</span></div>
+            <div class="ov-grid">
+              <div><span class="l">时长</span><span class="v num" id="rTime">27:48</span></div>
+              <div><span class="l">当前速度</span><span class="v num" id="rSpd">5.4<small>km/h</small></span></div>
+              <div><span class="l">配速</span><span class="v num" id="rPace">11'07"<small>/km</small></span></div>
+            </div>
+          </div>
+          <div class="map-fabs" style="bottom:300px"><button class="sfab pri" aria-label="定位"><span class="ms f">my_location</span></button></div>
+          <div class="sheet" style="bottom:96px">
+            <div class="handle"></div>
+            <div class="ctrl">
+              <div class="side"><button class="b stop" aria-label="结束"><span class="ms f">stop</span></button>结束</div>
+              <div class="side main"><button class="fab-l" id="pauseBtn" aria-label="暂停"><span class="ms f" id="pauseIc">pause</span></button><span id="pauseLb">暂停</span></div>
+              <div class="side"><button class="b neutral"><span class="ms">lock</span></button>锁定按钮</div>
+            </div>
+            <div class="peek"><span class="num">海拔 38 m</span><span class="num">116 kcal 估算</span><span class="up"><span class="ms">keyboard_arrow_up</span>更多</span></div>
+          </div>
+          <nav class="navbar abs" data-active="record"></nav>
+        </div>
+        <div class="cap"><b>记录中（可点暂停试试）</b>计时每秒走动；暂停后状态变灰，按钮由方形 FAB 变为圆形「继续」。地图上的暂停标记处轨迹不连线。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone" data-time="18:40">
+          <div data-tpl="t-recmap"></div>
+          <div class="overlay compact"><span class="status rec"><i class="rec-dot"></i>记录中</span><span class="cv num">2.36<small>km</small></span><span class="cv num">27:48</span><span class="cv num">11'07"<small>/km</small></span></div>
+          <div class="sheet" style="bottom:96px">
+            <div class="handle"></div>
+            <div class="ctrl" style="padding-bottom:6px">
+              <div class="side"><button class="b stop"><span class="ms f">stop</span></button>结束</div>
+              <div class="side main"><button class="fab-l"><span class="ms f">pause</span></button>暂停</div>
+              <div class="side"><button class="b neutral"><span class="ms">lock</span></button>锁定按钮</div>
+            </div>
+            <div class="mgrid">
+              <div class="mt"><div class="l"><span class="ms">landscape</span>海拔</div><div class="v num">38<small>m</small></div><div class="n">累计爬升 24 m · 气压计</div></div>
+              <div class="mt"><div class="l"><span class="ms">local_fire_department</span>卡路里</div><div class="v num">116<small>kcal</small></div><div class="n">估算值 · 按移动时间计</div></div>
+              <div class="mt"><div class="l"><span class="ms">device_thermostat</span>气温</div><div class="v num">9<small>°C</small></div><div class="n">区域天气数据，非现场实测</div></div>
+              <div class="mt"><div class="l"><span class="ms">graphic_eq</span>噪音</div><div class="v num">62<small>dB</small></div><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:90%"></i><i style="height:72%"></i><i style="height:60%"></i></div><div class="n">仅供参考 · 不录音</div></div>
+              <div class="mt"><div class="l"><span class="ms">footprint</span>步频</div><div class="v num">118<small>spm</small></div><div class="n">3,278 步</div></div>
+              <div class="mt"><div class="l"><span class="ms">speed</span>平均速度</div><div class="v num">5.3<small>km/h</small></div><div class="n">移动 26:52 / 总 27:48</div></div>
+            </div>
+            <div class="sheet-foot"><span class="chip ic"><span class="ms">battery_saver</span>标准模式</span><span class="chip ic"><span class="ms">palette</span>轨迹按速度着色</span></div>
+          </div>
+          <nav class="navbar abs" data-active="record"></nav>
+        </div>
+        <div class="cap"><b>上拉展开更多指标</b>浮层收成一行，给面板让位。每个指标下方一行写来源或口径，估算值不和实测值混在一起。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone" data-time="18:41">
+          <div data-tpl="t-recmap"></div>
+          <div class="overlay">
+            <div class="ov-top"><span class="status paused"><i class="rec-dot"></i>已暂停</span><span class="sp"></span><span class="mini"><span class="ms f">gps_fixed</span>±5 m</span></div>
+            <div class="ov-main"><span class="bignum num">2.36</span><span class="bigunit">km</span></div>
+            <div class="ov-grid">
+              <div><span class="l">时长</span><span class="v num">27:48</span></div>
+              <div><span class="l">当前速度</span><span class="v num">—</span></div>
+              <div><span class="l">配速</span><span class="v num">—</span></div>
+            </div>
+          </div>
+          <div class="sheet" style="bottom:96px">
+            <div class="handle"></div>
+            <div class="ctrl"><div class="side"><button class="b stop"><span class="ms f">stop</span></button>结束</div><div class="side main"><button class="fab-l resume"><span class="ms f">play_arrow</span></button>继续</div><div class="side"><button class="b neutral"><span class="ms">lock</span></button>锁定按钮</div></div>
+            <div class="peek">暂停期间不累计距离</div>
+          </div>
+          <nav class="navbar abs" data-active="record"></nav>
+          <div class="scrim"></div>
+          <div class="dialog">
+            <div class="d-ic"><span class="ms f" style="font-size:24px">flag</span></div>
+            <h4>结束这次步行？</h4>
+            <p>结束后保存到历史，可以在详情页回放轨迹和曲线。</p>
+            <div class="d-sum"><div>距离<b class="num">2.36 km</b></div><div>时长<b class="num">27:48</b></div><div>卡路里（估算）<b class="num">116</b></div></div>
+            <div class="d-actions"><button class="btn text">继续步行</button><button class="btn filled">结束并保存</button></div>
+          </div>
+        </div>
+        <div class="cap"><b>结束二次确认</b>点「结束」先自动暂停，再弹出确认。对话框里复述这次的三项数字，让用户确认没有误按。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Interactions ============ -->
+  <section class="sec" id="s-flow">
+    <div class="sec-head">
+      <h2>过短要问、中断要能恢复、乘车要提醒</h2>
+      <div>
+        <p>文档 7.3 和第 12 节里的边界情况，落到界面上大多是一个对话框或一条 Snackbar。规则是：会丢数据的操作用对话框，必须用户回答；只是提示的用 Snackbar，不打断记录。</p>
+        <p>锁屏和后台时通过常驻通知控制，满足 Android 前台服务的要求，也让用户不用解锁就能暂停。</p>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <div class="dialog static">
+          <div class="d-ic"><span class="ms">timer_off</span></div>
+          <h4>这次记录很短</h4>
+          <p>只走了 <b class="num" style="color:var(--page-on-surface)">32 m</b>，用时 <b class="num" style="color:var(--page-on-surface)">0:41</b>，不足 50 米或 1 分钟。可能是误触开始，要保存吗？</p>
+          <div class="d-actions"><button class="btn text err">丢弃</button><button class="btn text">保存</button></div>
+        </div>
+        <div class="cap"><b>过短提示</b>阈值取文档建议值：距离 &lt; 50 m 或时长 &lt; 1 分钟。「丢弃」用错误色文字按钮，不做成主按钮。</div>
+      </div>
+      <div class="spec">
+        <div class="dialog static">
+          <div class="d-ic"><span class="ms">restore</span></div>
+          <h4>上次的步行没有正常结束</h4>
+          <p>12月11日 19:02 开始的记录在 <b class="num" style="color:var(--page-on-surface)">3.1 km</b> 处中断，App 被系统关闭。中断前的轨迹已经保存。</p>
+          <div class="d-actions"><button class="btn text">结束并保存</button><button class="btn filled">继续记录</button></div>
+        </div>
+        <div class="cap"><b>异常退出恢复</b>启动时检测到 status = recording 的会话即弹出。恢复后在历史卡片上标记「已恢复」（对应 status = recovered）。</div>
+      </div>
+      <div class="spec dark">
+        <div><div class="lock-time num">18:40</div><div class="lock-date">12月15日 周二</div></div>
+        <div class="notif">
+          <div class="h"><span class="ai"><span class="ms f">directions_walk</span></span>步行记录 · 正在记录</div>
+          <div class="tt num">2.36 km · 27:48</div>
+          <div class="bd num">配速 11'07"/km · 5.4 km/h</div>
+          <div class="acts"><button class="btn tonal"><span class="ms f">pause</span>暂停</button><button class="btn outlined" style="color:var(--page-error);border-color:var(--page-outline-variant)"><span class="ms f">stop</span>结束</button></div>
+        </div>
+        <div class="cap"><b>锁屏 / 后台通知</b>前台服务的常驻通知，标题直接是距离和时长。通知里点结束同样会回到 App 内做二次确认。</div>
+      </div>
+      <div class="spec">
+        <div class="snack"><span>速度持续超过 12 km/h 已 2 分钟，可能在乘车。要从 18:52 处截断吗？</span><div class="row2"><button class="btn text">继续记录</button><button class="btn text">截断</button></div></div>
+        <div class="snack one"><span class="ms" style="color:var(--page-inverse-primary)">battery_alert</span><span>电量低于 15%，已切换到省电模式（每 5 秒定位）</span></div>
+        <div class="snack one"><span class="ms" style="color:var(--page-inverse-primary)">mic_off</span><span>麦克风被通话占用，噪音采集已暂停，轨迹照常记录</span></div>
+        <div class="cap"><b>乘车、低电量、麦克风占用</b>三种情况都不停止记录，只告知。乘车检测给出截断时间点，用户一键处理。</div>
+      </div>
+      <div class="spec">
+        <div class="msheet">
+          <div class="handle"></div>
+          <h4>导出这次记录</h4>
+          <div class="ms-sub">12月15日 傍晚步行 · 4.82 km</div>
+          <div class="li"><span class="radio on"></span><div class="tx"><div class="t">GPX</div><div class="s">轨迹与海拔，可导入其他地图 App</div></div></div>
+          <div class="li"><span class="radio"></span><div class="tx"><div class="t">CSV</div><div class="s">含每秒传感器样本：噪音、步频、气压</div></div></div>
+          <div class="divider"></div>
+          <div class="li"><div class="tx"><div class="t">隐藏起终点附近 200 m</div><div class="s">避免暴露住所位置</div></div><button class="switch on" role="switch" aria-checked="true"></button></div>
+          <div class="go"><button class="btn text">取消</button><button class="btn filled"><span class="ms">download</span>导出</button></div>
+        </div>
+        <div class="cap"><b>导出（P1）</b>位置隐私裁剪默认开启，直接放在导出面板里，而不是藏在设置深处。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. History & Detail ============ -->
+  <section class="sec" id="s-history">
+    <div class="sec-head">
+      <h2>历史与详情：拖动曲线，地图上的点跟着走</h2>
+      <div>
+        <p>历史按时间倒序，每张卡片是缩略轨迹 + 距离、时长、卡路里三项。左滑露出删除，筛选用顶部 Chips。按月分组的标题直接给出当月合计，与统计页一致。</p>
+        <p>详情页的地图和曲线共用一个位置：在曲线上移动、拖动回放滑块、或点播放，地图上的标记都同步移动。轨迹可切换按速度或按海拔着色（P1）。</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="tab"><h3>历史</h3><button class="icon-btn"><span class="ms">search</span></button><button class="icon-btn"><span class="ms">settings</span></button></div>
+            <div class="chips" data-single="">
+              <button class="chip sel"><span class="ms">check</span>全部</button>
+              <button class="chip">本周</button><button class="chip">本月</button><button class="chip">5 km 以上</button><button class="chip ic"><span class="ms">tune</span>筛选</button>
+            </div>
+            <div class="scroll">
+              <div class="grp-h"><span>2026年12月</span><span class="num">70.2 km · 17 次</span></div>
+
+              <div class="rec-w"><div class="rec">
+                <svg class="thumb" viewBox="21 153 360 360" preserveAspectRatio="xMidYMid slice"><use href="#mapbase"></use><path class="tc" d="M223 498 L222 470 L196 466 L160 455 L130 420 L106 385 L96 345 L118 318 L160 300 L215 290 L214 252 L211 180 L302 168 L306 340 L306 375 L218 378 L223 498"></path><path class="tt" d="M223 498 L222 470 L196 466 L160 455 L130 420 L106 385 L96 345 L118 318 L160 300 L215 290 L214 252 L211 180 L302 168 L306 340 L306 375 L218 378 L223 498"></path><circle class="ts" cx="223" cy="498" r="12"></circle></svg>
+                <div class="m"><div class="d">12月15日 周二 · 18:12</div><div class="t">傍晚步行</div><div class="st num"><span><b>4.82</b> km</span><span><b>58:24</b></span><span><b>237</b> kcal</span></div></div>
+                <span class="ms more">more_vert</span>
+              </div></div>
+
+              <div class="rec-w"><div class="rec">
+                <svg class="thumb" viewBox="10 478 240 240" preserveAspectRatio="xMidYMid slice"><use href="#mapbase"></use><path class="tc" d="M30 520 L120 513 L220 507 L225 600 L229 690"></path><path class="tt" d="M30 520 L120 513 L220 507 L225 600 L229 690"></path><circle class="ts" cx="30" cy="520" r="8"></circle></svg>
+                <div class="m"><div class="d">12月15日 周二 · 08:12</div><div class="t">通勤</div><div class="st num"><span><b>1.20</b> km</span><span><b>14:36</b></span><span><b>58</b> kcal</span></div></div>
+                <span class="ms more">more_vert</span>
+              </div></div>
+
+              <div class="rec-w swiped"><div class="del"><span class="ms">delete</span>删除</div><div class="rec">
+                <svg class="thumb" viewBox="128 143 260 260" preserveAspectRatio="xMidYMid slice"><use href="#mapbase"></use><path class="tc" d="M302 168 L306 340 L306 375 L218 378 L214 290 L211 180 L302 168"></path><path class="tt" d="M302 168 L306 340 L306 375 L218 378 L214 290 L211 180 L302 168"></path><circle class="ts" cx="302" cy="168" r="9"></circle></svg>
+                <div class="m"><div class="d">12月14日 周一 · 19:40</div><div class="t">夜间步行</div><div class="st num"><span><b>3.40</b> km</span><span><b>39:05</b></span><span><b>166</b> kcal</span></div></div>
+              </div></div>
+
+              <div class="rec-w"><div class="rec">
+                <svg class="thumb" viewBox="-53 80 420 420" preserveAspectRatio="xMidYMid slice"><use href="#mapbase"></use><path class="tc" d="M223 498 L196 466 L130 420 L60 440 L28 446 L20 380 L40 330 L10 290 L60 281 L120 270 L170 262 L211 180 L120 190 L60 200 L40 120 L120 105 L211 95 L302 82 L305 168"></path><path class="tt" d="M223 498 L196 466 L130 420 L60 440 L28 446 L20 380 L40 330 L10 290 L60 281 L120 270 L170 262 L211 180 L120 190 L60 200 L40 120 L120 105 L211 95 L302 82 L305 168"></path><circle class="ts" cx="223" cy="498" r="13"></circle></svg>
+                <div class="m"><div class="d">12月13日 周日 · 09:05</div><div class="t">代々木公园长走</div><div class="st num"><span><b>9.60</b> km</span><span><b>1:52:30</b></span><span><b>468</b> kcal</span></div></div>
+                <span class="ms more">more_vert</span>
+              </div></div>
+
+              <div class="rec-w"><div class="rec">
+                <svg class="thumb" viewBox="-63 170 400 400" preserveAspectRatio="xMidYMid slice"><use href="#mapbase"></use><path class="tc" d="M50 196 L211 180 L215 290 L160 300 L118 318 L96 345 L106 385 L130 420 L160 455 L196 466 L222 470 L225 545 L120 556 L60 560"></path><path class="tt" d="M50 196 L211 180 L215 290 L160 300 L118 318 L96 345 L106 385 L130 420 L160 455 L196 466 L222 470 L225 545 L120 556 L60 560"></path><circle class="ts" cx="50" cy="196" r="12"></circle></svg>
+                <div class="m"><div class="d">12月12日 周六 · 15:20</div><div class="t">午后散步</div><div class="st num"><span><b>7.30</b> km</span><span><b>1:24:47</b></span><span><b>357</b> kcal</span></div></div>
+                <span class="ms more">more_vert</span>
+              </div></div>
+
+              <div class="rec-w"><div class="rec">
+                <svg class="thumb" viewBox="236 146 240 240" preserveAspectRatio="xMidYMid slice"><use href="#mapbase"></use><path class="tc" d="M302 168 L400 158 L410 260 L312 300 L306 375 L380 370"></path><path class="tt" d="M302 168 L400 158 L410 260 L312 300 L306 375 L380 370"></path><circle class="ts" cx="302" cy="168" r="8"></circle></svg>
+                <div class="m"><div class="d">12月11日 周五 · 19:02</div><div class="t">夜间步行 <span class="badge">已恢复</span></div><div class="st num"><span><b>5.10</b> km</span><span><b>58:50</b></span><span><b>250</b> kcal</span></div></div>
+                <span class="ms more">more_vert</span>
+              </div></div>
+              <div style="height:12px"></div>
+            </div>
+            <nav class="navbar" data-active="history"></nav>
+          </div>
+        </div>
+        <div class="cap"><b>历史列表</b>第三张卡片展示左滑删除的中间态。12月11日那次是异常恢复后的记录，带「已恢复」标签。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone" id="p-detail">
+          <div class="screen">
+            <div class="tab back"><button class="icon-btn on-s"><span class="ms">arrow_back</span></button><h3 style="font-size:20px">傍晚步行</h3><button class="icon-btn"><span class="ms">ios_share</span></button><button class="icon-btn"><span class="ms">more_vert</span></button></div>
+            <div class="scroll">
+              <div class="dmap">
+                <svg class="map" viewBox="-18 160 442 368" preserveAspectRatio="xMidYMid slice" id="dSvg">
+                  <use href="#mapbase"></use>
+                  <path class="trk-case" id="dPath" d="M223 498 L222 470 L196 466 L160 455 L130 420 L106 385 L96 345 L118 318 L160 300 M174 297 L215 290 L214 252 L211 180 L302 168 L306 340 L306 375 L218 378 L223 495"></path>
+                  <g id="dColor"></g>
+                  <g transform="translate(167 282)"><circle class="pmk" r="9"></circle><rect class="pmk-bar" x="-3.6" y="-4" width="2.4" height="8" rx="1"></rect><rect class="pmk-bar" x="1.2" y="-4" width="2.4" height="8" rx="1"></rect></g>
+                  <circle class="start" cx="223" cy="498" r="7"></circle>
+                  <circle class="acc" id="dHalo" cx="0" cy="0" r="16"></circle>
+                  <circle class="halo" id="dMarkW" cx="0" cy="0" r="9"></circle><circle class="me" id="dMark" cx="0" cy="0" r="6.5"></circle>
+                </svg>
+                <div class="dmap-top">
+                  <div class="legend"><span id="legT">按速度着色</span><div class="ramp" id="legRamp"></div><div class="ends num"><span id="legLo">4.5</span><span id="legHi">6.1 km/h</span></div></div>
+                  <div class="mapseg"><div class="seg sm" id="mapMode"><button class="on" data-m="speed"><span class="ms">check</span>速度</button><button data-m="elev"><span class="ms">check</span>海拔</button></div></div>
+                </div>
+              </div>
+              <div class="play"><button class="pbtn" id="pBtn" aria-label="回放"><span class="ms f" id="pIc">play_arrow</span></button><input type="range" id="pRange" min="0" max="482" value="240" aria-label="回放进度"><span class="pread num" id="pRead">2.40 km · 18:41</span></div>
+              <div class="dline"><span class="ms">calendar_today</span>12月15日 周二 18:12–19:10<span>·</span><span class="ms">location_on</span>渋谷区<span>·</span>9°C</div>
+              <div class="kstat num">
+                <div>距离 km<b>4.82</b></div><div>总时长<b>58:24</b></div><div>移动时长<b>55:10</b></div><div>配速 /km<b>11'27"</b></div>
+              </div>
+              <div class="chips" id="dChips" style="padding-bottom:4px">
+                <button class="chip sel" data-k="speed"><span class="ms">check</span>速度</button><button class="chip" data-k="elev">海拔</button><button class="chip" data-k="noise">噪音</button><button class="chip" data-k="cad">步频</button>
+              </div>
+              <div class="ctitle"><h5 id="cT">后半程更快，最高 6.2 km/h</h5><span id="cU">km/h</span></div>
+              <div class="chart" id="cDetail" style="height:170px"></div>
+              <div class="note" id="cNote">在曲线上移动，地图上的位置同步。暂停的 1 分 2 秒不计入。</div>
+              <div class="sgrid num" style="margin-top:14px">
+                <div><div class="l">平均速度</div><div class="v">5.2<small>km/h</small></div><div class="n">按移动时长计算</div></div>
+                <div><div class="l">最高速度</div><div class="v">6.2<small>km/h</small></div><div class="n">平滑后</div></div>
+                <div><div class="l">爬升 / 下降</div><div class="v">46 / 44<small>m</small></div><div class="n">阈值 3 m 去噪</div></div>
+                <div><div class="l">卡路里</div><div class="v">237<small>kcal</small></div><div class="n">估算 · MET × 68 kg × 0.92 h</div></div>
+                <div><div class="l">步数</div><div class="v">6,690</div><div class="n">平均步频 121 spm</div></div>
+                <div><div class="l">平均噪音</div><div class="v">58<small>dB</small></div><div class="n">仅供参考</div></div>
+              </div>
+              <div style="padding:0 16px 24px"><button class="btn tonal" style="width:100%"><span class="ms">download</span>导出 GPX / CSV</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><b>记录详情（可交互）</b>点播放或拖滑块回放；切换「速度 / 海拔」重新着色轨迹；切换下方 Chips 换曲线。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Stats ============ -->
+  <section class="sec" id="s-stats">
+    <div class="sec-head">
+      <h2>统计：日、月、年三档，同一套汇总口径</h2>
+      <div>
+        <p>三个尺度共用一个分段按钮和一个周期切换器。大号数字始终是距离，副标题给次数、卡路里和时长。月视图按文档做成月历热度 + 每日柱状图；年视图是 12 个月的距离柱和卡路里折线。</p>
+        <p>图表只用一个强调色：日视图强调当前小时段，月视图强调今天，年视图强调最多的月份，其余为浅色。底部汇总区是文档 6.1 列出的六项。</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="tab"><h3>统计</h3><button class="icon-btn"><span class="ms">settings</span></button></div>
+            <div class="seg-wrap"><div class="seg"><button class="on"><span class="ms">check</span>日</button><button>月</button><button>年</button></div></div>
+            <div class="scroll">
+              <div class="period"><button class="icon-btn"><span class="ms">chevron_left</span></button><span>12月15日 周二 · 今天</span><button class="icon-btn" style="opacity:.38"><span class="ms">chevron_right</span></button></div>
+              <div class="hero"><div class="v num">6.02<small>km</small></div><div class="s num">2 次 · 295 kcal（估算）· 1 小时 13 分</div></div>
+              <div class="sec-t"><h5>傍晚 18 点这一小时走得最多</h5><span>每小时距离</span></div>
+              <div class="chart" id="cDay" style="height:150px"></div>
+              <div class="sec-t"><h5>今天的记录</h5></div>
+              <div class="srow"><span class="ms">wb_twilight</span><div class="tx">傍晚步行<span>18:12 · 58:24</span></div><b class="num">4.82 km</b></div>
+              <div class="srow"><span class="ms">work</span><div class="tx">通勤<span>08:12 · 14:36</span></div><b class="num">1.20 km</b></div>
+              <div class="sgrid num">
+                <div><div class="l">平均速度</div><div class="v">5.2<small>km/h</small></div></div>
+                <div><div class="l">累计爬升</div><div class="v">52<small>m</small></div></div>
+              </div>
+            </div>
+            <nav class="navbar" data-active="stats"></nav>
+          </div>
+        </div>
+        <div class="cap"><b>日</b>按小时分布（文档中为可选项），下方直接列出当天的每次记录，点进去就是详情页。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="tab"><h3>统计</h3><button class="icon-btn"><span class="ms">settings</span></button></div>
+            <div class="seg-wrap"><div class="seg"><button>日</button><button class="on"><span class="ms">check</span>月</button><button>年</button></div></div>
+            <div class="scroll">
+              <div class="period"><button class="icon-btn"><span class="ms">chevron_left</span></button><span>2026年12月</span><button class="icon-btn" style="opacity:.38"><span class="ms">chevron_right</span></button></div>
+              <div class="hero"><div class="v num">70.2<small>km</small></div><div class="s num">17 次 · 3,452 kcal（估算）· 比 11 月同期多 6%</div></div>
+              <div class="cal"><div class="cal-g" id="cal"></div><div class="cal-leg">少<i style="background:#DDEBD6"></i><i style="background:#B5D3AB"></i><i style="background:#7FAF76"></i><i style="background:#3B6939"></i>多</div></div>
+              <div class="sec-t"><h5>13 日走得最远，9.6 km</h5><span>每日距离</span></div>
+              <div class="chart" id="cMonth" style="height:150px"></div>
+              <div class="sgrid num">
+                <div><div class="l">总距离</div><div class="v">70.2<small>km</small></div></div>
+                <div><div class="l">总卡路里</div><div class="v">3,452<small>kcal</small></div><div class="n">估算值</div></div>
+                <div><div class="l">总时长</div><div class="v">13<small>时</small> 46<small>分</small></div></div>
+                <div><div class="l">平均速度</div><div class="v">5.1<small>km/h</small></div></div>
+                <div><div class="l">最长一次</div><div class="v">9.60<small>km</small></div><div class="n">12月13日</div></div>
+                <div><div class="l">累计爬升</div><div class="v">742<small>m</small></div></div>
+              </div>
+            </div>
+            <nav class="navbar" data-active="stats"></nav>
+          </div>
+        </div>
+        <div class="cap"><b>月</b>月历每格颜色深浅代表当天距离，今天加描边，未来日期留空。数据来自 daily_stats 预聚合。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="tab"><h3>统计</h3><button class="icon-btn"><span class="ms">settings</span></button></div>
+            <div class="seg-wrap"><div class="seg"><button>日</button><button>月</button><button class="on"><span class="ms">check</span>年</button></div></div>
+            <div class="scroll">
+              <div class="period"><button class="icon-btn"><span class="ms">chevron_left</span></button><span>2026年</span><button class="icon-btn" style="opacity:.38"><span class="ms">chevron_right</span></button></div>
+              <div class="hero"><div class="v num">1,309<small>km</small></div><div class="s num">312 次 · 64,163 kcal（估算）· 257 小时</div></div>
+              <div class="sec-t"><h5>10 月最多，146 km</h5><span>每月</span></div>
+              <div class="mini-legend"><span><i style="background:var(--page-primary-tint)"></i>距离 km</span><span><i class="ln" style="background:var(--page-tertiary)"></i>卡路里 kcal</span></div>
+              <div class="chart" id="cYear" style="height:180px"></div>
+              <div class="sgrid num">
+                <div><div class="l">总距离</div><div class="v">1,309<small>km</small></div></div>
+                <div><div class="l">总卡路里</div><div class="v">64,163<small>kcal</small></div><div class="n">估算值</div></div>
+                <div><div class="l">总时长</div><div class="v">257<small>时</small></div></div>
+                <div><div class="l">平均速度</div><div class="v">5.1<small>km/h</small></div></div>
+                <div><div class="l">最长一次</div><div class="v">18.4<small>km</small></div><div class="n">10月12日</div></div>
+                <div><div class="l">累计爬升</div><div class="v">9,870<small>m</small></div></div>
+              </div>
+            </div>
+            <nav class="navbar" data-active="stats"></nav>
+          </div>
+        </div>
+        <div class="cap"><b>年</b>12 月仍在进行中，柱子用浅灰并标注，避免被误读为下滑。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. Settings & Onboarding ============ -->
+  <section class="sec" id="s-settings">
+    <div class="sec-head">
+      <h2>设置与首次引导：每项权限先讲用途，拒绝了也能用</h2>
+      <div>
+        <p>引导只有两步：说明权限、填体重。麦克风标为「可选，默认关闭」，并写明不录音。每个权限都说清楚拒绝后少了什么，对应文档第 10 节「功能降级而非无法使用」。</p>
+        <p>设置页按文档 7.2 列出的六类分组；权限状态直接显示在列表里，未授权的给出去设置的入口。</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="scroll" style="padding:12px 24px 0">
+              <svg viewBox="0 0 312 150" width="312" height="150" style="display:block;border-radius:24px;background:var(--page-sc)">
+                <circle cx="70" cy="128" r="90" fill="#DDE8D6"></circle>
+                <circle cx="270" cy="20" r="70" fill="#D3E6E8"></circle>
+                <path d="M40 118 C80 120 90 70 130 72 S170 110 200 96 S240 40 272 46" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"></path>
+                <path d="M40 118 C80 120 90 70 130 72 S170 110 200 96 S240 40 272 46" fill="none" stroke="#3B6939" stroke-width="6" stroke-linecap="round"></path>
+                <circle cx="40" cy="118" r="8" fill="#fff" stroke="#3B6939" stroke-width="4"></circle>
+                <circle cx="272" cy="46" r="16" fill="#3B6939" fill-opacity=".15"></circle>
+                <circle cx="272" cy="46" r="8" fill="#3B6939" stroke="#fff" stroke-width="3"></circle>
+              </svg>
+              <h2 class="ob-t">开始之前，先说明要用到哪些权限</h2>
+              <p class="ob-p">数据只存在这台手机里，不上传。拒绝某一项不影响记录轨迹，只会少一类数据。</p>
+              <div style="margin-top:8px">
+                <div class="perm"><span class="pic"><span class="ms f">location_on</span></span><div><div class="t">位置（含后台）<em>必需</em></div><div class="s">绘制轨迹。锁屏或切到后台时继续记录，通知栏会显示一条常驻通知。</div></div></div>
+                <div class="perm"><span class="pic"><span class="ms">footprint</span></span><div><div class="t">运动与健身</div><div class="s">计步和步频。拒绝后不显示步数，GPS 弱时无法估算距离。</div></div></div>
+                <div class="perm"><span class="pic opt"><span class="ms">mic</span></span><div><div class="t">麦克风<em>可选 · 默认关</em></div><div class="s">只计算环境分贝，不录音、不保存任何音频。可以以后在设置里开启。</div></div></div>
+                <div class="perm"><span class="pic"><span class="ms">notifications</span></span><div><div class="t">通知</div><div class="s">在通知栏显示距离，并提供暂停、结束按钮。</div></div></div>
+              </div>
+            </div>
+            <div class="ob-foot"><div class="dots"><i class="on"></i><i></i></div><div style="display:flex;gap:4px"><button class="btn text">稍后</button><button class="btn filled">授予位置权限</button></div></div>
+          </div>
+        </div>
+        <div class="cap"><b>首次引导 1 / 2：权限说明</b>系统弹窗之前先给出用途说明，主按钮只请求最关键的位置权限，其余在用到时再请求。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="scroll" style="padding:12px 24px 0">
+              <div style="display:flex;align-items:center;margin:0 -12px"><button class="icon-btn on-s"><span class="ms">arrow_back</span></button></div>
+              <h2 class="ob-t" style="margin-top:4px">填写体重，用来估算卡路里</h2>
+              <p class="ob-p">卡路里 = MET × 体重 × 移动时间。身高、年龄、性别是选填，后续用于更细的估算。</p>
+              <div class="wbig"><b class="num">68.0</b><span>kg</span></div>
+              <div class="ruler-w"><div class="ruler"><span style="left:60px">66</span><span style="left:120px">67</span><span style="left:180px">68</span><span style="left:240px">69</span><span style="left:300px">70</span></div><div class="ruler-ind"></div></div>
+              <div class="fl">选填</div>
+              <div style="display:flex;gap:12px"><div class="tf"><label>身高</label><span class="num">172</span><span class="suf">cm</span></div><div class="tf"><label>年龄</label><span class="num">34</span><span class="suf">岁</span></div></div>
+              <div class="fl">性别</div>
+              <div class="seg" data-toggle=""><button class="on"><span class="ms">check</span>男</button><button><span class="ms">check</span>女</button><button><span class="ms">check</span>不透露</button></div>
+            </div>
+            <div class="ob-foot"><div class="dots"><i></i><i class="on"></i></div><button class="btn filled">开始使用</button></div>
+          </div>
+        </div>
+        <div class="cap"><b>首次引导 2 / 2：体重</b>体重是唯一必填项，用横向刻度尺快速选择；每次记录会保存当时的体重快照。</div>
+      </div>
+
+      <div class="shot">
+        <div class="phone">
+          <div class="screen">
+            <div class="tab back"><button class="icon-btn on-s"><span class="ms">arrow_back</span></button><h3>设置</h3></div>
+            <div class="scroll">
+              <div class="profile num"><div>体重<b>68 kg</b></div><div>身高<b>172</b></div><div>年龄<b>34</b></div><div>性别<b>男</b></div></div>
+              <div class="sub">单位与统计</div>
+              <div class="li"><span class="ms lic">straighten</span><div class="tx"><div class="t">单位</div></div><div class="seg" data-toggle=""><button class="on"><span class="ms">check</span>公制</button><button><span class="ms">check</span>英制</button></div></div>
+              <div class="li"><span class="ms lic">bedtime</span><div class="tx"><div class="t">跨午夜的步行</div><div class="s">归属开始那天</div></div><span class="ms tr">chevron_right</span></div>
+              <div class="sub">数据采集</div>
+              <div class="li"><span class="ms lic">battery_saver</span><div class="tx"><div class="t">采集精度</div><div class="s">标准 · 每 1~2 秒定位</div></div><span class="ms tr">chevron_right</span></div>
+              <div class="li"><span class="ms lic">graphic_eq</span><div class="tx"><div class="t">噪音分贝</div><div class="s">只存分贝值，不录音；耗电较高</div></div><button class="switch" role="switch" aria-checked="false"></button></div>
+              <div class="li"><span class="ms lic">device_thermostat</span><div class="tx"><div class="t">气温</div><div class="s">OpenWeatherMap 区域天气，每 15~30 分钟</div></div><button class="switch on" role="switch" aria-checked="true"></button></div>
+              <div class="sub">权限状态</div>
+              <div class="li"><span class="ms lic">location_on</span><div class="tx"><div class="t">位置</div><div class="s">始终允许</div></div><span class="ok"><span class="ms f">check_circle</span>已允许</span></div>
+              <div class="li"><span class="ms lic">footprint</span><div class="tx"><div class="t">运动与健身</div></div><span class="ok"><span class="ms f">check_circle</span>已允许</span></div>
+              <div class="li"><span class="ms lic">mic</span><div class="tx"><div class="t">麦克风</div><div class="s">未授权，噪音采集不可用</div></div><button class="btn outlined" style="height:32px;padding:0 14px">去设置</button></div>
+              <div class="li"><span class="ms lic">notifications</span><div class="tx"><div class="t">通知</div></div><span class="ok"><span class="ms f">check_circle</span>已允许</span></div>
+              <div class="sub">数据</div>
+              <div class="li"><span class="ms lic">download</span><div class="tx"><div class="t">导出全部数据</div><div class="s">GPX 或 CSV · 312 条记录</div></div><span class="ms tr">chevron_right</span></div>
+              <div class="li danger"><span class="ms lic">delete_forever</span><div class="tx"><div class="t">清除所有数据</div><div class="s">无法恢复</div></div></div>
+              <div style="font-size:11px;color:var(--page-on-surface-variant);padding:12px 20px 28px;line-height:1.6">气温数据来源：OpenWeatherMap（ODbL）。v0.1 · 数据仅存储在本机</div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><b>设置</b>开关可点击。设置页底部保留天气数据的署名，满足 ODbL 的标注要求。</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ---------- templates, status bars, nav ---------- */
+document.querySelectorAll('[data-tpl]').forEach(el=>{el.outerHTML=document.getElementById(el.dataset.tpl).innerHTML;});
+document.querySelectorAll('.phone').forEach(p=>{
+  p.insertAdjacentHTML('afterbegin',`<div class="sb"><span class="num">${p.dataset.time||'21:34'}</span><span class="ic"><span class="ms f">signal_cellular_alt</span><span class="ms f">wifi</span><span class="ms f">battery_5_bar</span></span></div>`);
+  p.insertAdjacentHTML('beforeend','<div class="gesture"></div>');
+});
+const NAV=[['record','directions_walk','记录','#s-record'],['history','history','历史','#s-history'],['stats','bar_chart','统计','#s-stats']];
+document.querySelectorAll('.navbar').forEach(n=>{const a=n.dataset.active;n.innerHTML=NAV.map(([k,ic,l,t])=>`<button class="nav-i${k===a?' on':''}" data-go="${t}"><span class="pill"><span class="ms">${ic}</span></span>${l}</button>`).join('');});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const t=document.querySelector(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}});
+
+/* ---------- map city blocks (deterministic) ---------- */
+(function(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const g=document.getElementById('blocks');let h='';
+for(let y=-120;y<1120;y+=28){for(let x=-120;x<520;x+=32){if(r()<.18)continue;const w=14+r()*12,hh=12+r()*10;h+=`<rect x="${(x+r()*6).toFixed(1)}" y="${(y+r()*6).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="2"/>`;}}g.innerHTML=h;})();
+
+/* ---------- switches, toggles, chips ---------- */
+document.querySelectorAll('.switch').forEach(s=>s.addEventListener('click',()=>{s.classList.toggle('on');s.setAttribute('aria-checked',s.classList.contains('on'));}));
+document.querySelectorAll('.seg[data-toggle] button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
+document.querySelectorAll('.chips[data-single] .chip').forEach(c=>c.addEventListener('click',()=>{c.parentElement.querySelectorAll('.chip').forEach(x=>{x.classList.remove('sel');const m=x.querySelector('.ms');if(m&&m.textContent==='check')m.remove();});c.classList.add('sel');if(!c.querySelector('.ms'))c.insertAdjacentHTML('afterbegin','<span class="ms">check</span>');}));
+
+/* ---------- live recording ---------- */
+(function(){let run=true,sec=27*60+48,dist=2.36;const $=id=>document.getElementById(id);
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+$('pauseBtn').addEventListener('click',()=>{run=!run;const st=$('recStatus');st.className='status '+(run?'rec':'paused');$('recStatusTx').textContent=run?'记录中':'已暂停';
+ $('pauseIc').textContent=run?'pause':'play_arrow';$('pauseLb').textContent=run?'暂停':'继续';$('pauseBtn').classList.toggle('resume',!run);
+ $('rSpd').innerHTML=run?'5.4<small>km/h</small>':'—';$('rPace').innerHTML=run?`11'07"<small>/km</small>`:'—';});
+setInterval(()=>{if(!run)return;sec++;dist+=0.0015;$('rTime').textContent=fmt(sec);$('rDist').textContent=dist.toFixed(2);},1000);})();
+
+/* ---------- calendar heat ---------- */
+const DEC=[3.2,5.6,0,4.1,2.8,8.4,6.2,3.9,0,4.6,5.1,7.3,9.6,3.4,6.02];
+(function(){const g=document.getElementById('cal');let h='一二三四五六日'.split('').map(d=>`<div class="wd">${d}</div>`).join('');
+h+='<div></div>'; /* Dec 1 2026 is a Tuesday */
+const lv=v=>v===0?['var(--page-sc-high)','var(--page-on-surface-variant)']:v<3.5?['#DDEBD6','#1F3A1E']:v<5.5?['#B5D3AB','#1F3A1E']:v<7.5?['#7FAF76','#fff']:['#3B6939','#fff'];
+for(let d=1;d<=31;d++){if(d<=15){const [bg,fg]=lv(DEC[d-1]);h+=`<div class="c num${d===15?' today':''}" style="background:${bg};color:${fg}" title="12月${d}日 ${DEC[d-1]} km">${d}</div>`;}else h+=`<div class="c fut num">${d}</div>`;}
+g.innerHTML=h;})();
+
+/* ---------- charts ---------- */
+const css=getComputedStyle(document.documentElement);const P=v=>css.getPropertyValue(v).trim();
+const C={pri:P('--page-primary'),tint:P('--page-primary-tint'),ter:P('--page-tertiary'),onV:P('--page-on-surface-variant'),ov:P('--page-outline-variant'),on:P('--page-on-surface'),grid:'rgba(25,29,23,.08)',font:P('--page-font')};
+Highcharts.setOptions({
+  chart:{backgroundColor:'transparent',style:{fontFamily:C.font}},
+  title:{text:null},credits:{enabled:false},legend:{enabled:false},
+  xAxis:{lineColor:C.ov,tickLength:0,labels:{style:{color:C.onV,fontSize:'10px'}}},
+  yAxis:{gridLineColor:C.grid,title:{text:null},labels:{style:{color:C.onV,fontSize:'10px'}}},
+  tooltip:{backgroundColor:P('--page-inverse-surface'),borderWidth:0,borderRadius:8,shadow:false,padding:8,style:{color:P('--page-inverse-on-surface'),fontSize:'12px'}},
+  plotOptions:{series:{animation:{duration:500}},column:{borderWidth:0,borderRadius:3,groupPadding:.06,pointPadding:.1}},
+  accessibility:{enabled:true}
+});
+
+/* detail data */
+const KM=4.82;
+const M={
+  speed:{unit:'km/h',dec:1,title:'后半程更快，最高 6.2 km/h',note:'在曲线上移动，地图上的位置同步。暂停的 1 分 2 秒不计入。',fn:d=>5.25+0.55*Math.sin(d*2.1)+0.35*Math.sin(d*5.3+1)},
+  elev:{unit:'m',dec:0,title:'公园里最高 52 m，回程一路下坡',note:'气压计相对海拔，GPS 海拔校准绝对值。',fn:d=>34+14*Math.sin(d*0.9-0.6)+4*Math.sin(d*3.1)},
+  noise:{unit:'dB',dec:0,title:'进入明治通り后噪音明显升高',note:'手机麦克风未经专业校准，数值仅供参考；只存分贝值，不录音。',fn:d=>56+7*Math.sin(d*1.7+0.4)+3.5*Math.sin(d*6.1)+(d>3.9?6:0)},
+  cad:{unit:'spm',dec:0,title:'步频稳定在 115~127 之间',note:'加速度峰值检测，与系统计步器交叉校验。',fn:d=>121+6*Math.sin(d*2.1)+3*Math.sin(d*5.3+1)}
+};
+const XS=[];for(let i=0;i<=96;i++)XS.push(+(i*KM/96).toFixed(3));
+const ser=k=>XS.map(x=>[x,+M[k].fn(x).toFixed(2)]);
+let curK='speed';
+const dChart=Highcharts.chart('cDetail',{
+  chart:{type:'areaspline',height:170},
+  xAxis:{tickInterval:1,min:0,max:KM,labels:{format:'{value} km'},crosshair:{color:C.ov,width:1},plotLines:[{id:'cur',value:2.4,color:C.pri,width:2,zIndex:5}]},
+  yAxis:{tickAmount:3},
+  tooltip:{formatter(){return `${this.x.toFixed(2)} km · <b>${this.y.toFixed(M[curK].dec)} ${M[curK].unit}</b>`;}},
+  plotOptions:{areaspline:{color:C.pri,fillOpacity:.12,lineWidth:2,marker:{enabled:false},states:{hover:{lineWidthPlus:0}},point:{events:{mouseOver(){setPos(this.x);}}}}},
+  series:[{name:'速度',data:ser('speed')}]
+});
+document.querySelectorAll('#dChips .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('#dChips .chip').forEach(x=>{x.classList.remove('sel');const m=x.querySelector('.ms');if(m)m.remove();});
+  c.classList.add('sel');c.insertAdjacentHTML('afterbegin','<span class="ms">check</span>');
+  curK=c.dataset.k;dChart.series[0].setData(ser(curK));
+  document.getElementById('cT').textContent=M[curK].title;document.getElementById('cU').textContent=M[curK].unit;document.getElementById('cNote').textContent=M[curK].note;
+}));
+
+/* track colouring */
+const NS='http://www.w3.org/2000/svg';
+const dPath=document.getElementById('dPath');
+const RAMP={speed:{c:['#93C46C','#3B6939','#173F44'],lo:4.5,hi:6.1,u:'km/h',t:'按速度着色',f:M.speed.fn},
+            elev:{c:['#9FD0D6','#38656A','#0D2F33'],lo:16,hi:52,u:'m',t:'按海拔着色',f:M.elev.fn}};
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function rampColor(r,v){let t=Math.max(0,Math.min(1,(v-r.lo)/(r.hi-r.lo)));const c=r.c.map(hex);const rgb=t<.5?mix(c[0],c[1],t*2):mix(c[1],c[2],(t-.5)*2);return `rgb(${rgb.join(',')})`;}
+function colorTrack(mode){
+  const r=RAMP[mode],g=document.getElementById('dColor');g.innerHTML='';
+  const L=dPath.getTotalLength(),step=3;let prev=dPath.getPointAtLength(0);
+  for(let l=step;l<=L;l+=step){const p=dPath.getPointAtLength(l);
+    if(Math.hypot(p.x-prev.x,p.y-prev.y)<step*1.8){const ln=document.createElementNS(NS,'line');
+      ln.setAttribute('x1',prev.x);ln.setAttribute('y1',prev.y);ln.setAttribute('x2',p.x);ln.setAttribute('y2',p.y);
+      ln.setAttribute('stroke',rampColor(r,r.f(l/L*KM)));ln.setAttribute('stroke-width','5.5');ln.setAttribute('stroke-linecap','round');g.appendChild(ln);}
+    prev=p;}
+  document.getElementById('legRamp').style.background=`linear-gradient(90deg,${r.c.join(',')})`;
+  document.getElementById('legLo').textContent=r.lo;document.getElementById('legHi').textContent=`${r.hi} ${r.u}`;document.getElementById('legT').textContent=r.t;
+}
+colorTrack('speed');
+document.querySelectorAll('#mapMode button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#mapMode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');colorTrack(b.dataset.m);}));
+
+/* linked position */
+const pRange=document.getElementById('pRange'),pRead=document.getElementById('pRead');
+function setPos(d){d=Math.max(0,Math.min(KM,d));const L=dPath.getTotalLength();const pt=dPath.getPointAtLength(d/KM*L);
+  ['dMark','dMarkW','dHalo'].forEach(id=>{const e=document.getElementById(id);e.setAttribute('cx',pt.x);e.setAttribute('cy',pt.y);});
+  pRange.value=Math.round(d*100);const mins=Math.round(d/KM*58.4);const t=12+mins;pRead.textContent=`${d.toFixed(2)} km · ${18+Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  const ax=dChart.xAxis[0];ax.removePlotLine('cur');ax.addPlotLine({id:'cur',value:d,color:C.pri,width:2,zIndex:5});}
+pRange.addEventListener('input',()=>setPos(pRange.value/100));
+let playing=false,raf=null;
+document.getElementById('pBtn').addEventListener('click',()=>{playing=!playing;document.getElementById('pIc').textContent=playing?'pause':'play_arrow';
+  if(playing){let d=pRange.value/100;if(d>=KM-0.01)d=0;const tick=()=>{if(!playing)return;d+=0.012;if(d>=KM){d=KM;playing=false;document.getElementById('pIc').textContent='replay';}setPos(d);if(playing)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}});
+setPos(2.4);
+
+/* day chart */
+const HOUR=Array(24).fill(0);HOUR[8]=1.2;HOUR[18]=3.1;HOUR[19]=1.72;
+Highcharts.chart('cDay',{chart:{type:'column',height:150},
+  xAxis:{categories:HOUR.map((_,i)=>String(i)),labels:{step:6,formatter(){return this.value+'时';}}},
+  yAxis:{tickAmount:3,labels:{format:'{value}'}},
+  tooltip:{headerFormat:'',pointFormat:'{point.category}:00–{point.category}:59 · <b>{point.y} km</b>'},
+  series:[{name:'距离',data:HOUR.map((v,i)=>({y:v,color:i===18?C.pri:C.tint}))}]});
+
+/* month chart */
+const avg=DEC.reduce((a,b)=>a+b,0)/DEC.length;
+Highcharts.chart('cMonth',{chart:{type:'column',height:150},
+  xAxis:{categories:Array.from({length:31},(_,i)=>String(i+1)),labels:{step:7}},
+  yAxis:{tickAmount:3,plotLines:[{value:avg,color:C.onV,width:1,dashStyle:'Dash',zIndex:4,label:{text:'日均 '+avg.toFixed(1),align:'right',x:-2,y:-4,style:{color:C.onV,fontSize:'10px'}}}]},
+  tooltip:{headerFormat:'',pointFormat:'12月{point.category}日 · <b>{point.y} km</b>'},
+  series:[{name:'距离',data:Array.from({length:31},(_,i)=>i<15?{y:DEC[i],color:i===14?C.pri:C.tint,dataLabels:i===12?{enabled:true,format:'9.6',style:{color:C.on,fontSize:'10px',fontWeight:'500',textOutline:'none'}}:undefined}:null)}]});
+
+/* year chart */
+const YD=[98,86,112,131,142,104,88,76,118,146,138,70.2];
+const YC=YD.map(v=>Math.round(v*49));
+Highcharts.chart('cYear',{chart:{height:180},
+  xAxis:{categories:['1','2','3','4','5','6','7','8','9','10','11','12'],labels:{formatter(){return this.value+'月';},step:1,style:{fontSize:'9px'}}},
+  yAxis:[{tickAmount:4,labels:{format:'{value}'}},{opposite:true,gridLineWidth:0,tickAmount:4,labels:{formatter(){return (this.value/1000)+'k';},style:{color:C.ter}}}],
+  tooltip:{shared:true,headerFormat:'<b>{point.key}月</b><br>',pointFormatter(){return `${this.series.name} ${Highcharts.numberFormat(this.y,this.series.index?0:1)} ${this.series.index?'kcal':'km'}<br>`;}},
+  series:[
+    {type:'column',name:'距离',data:YD.map((v,i)=>({y:v,color:i===9?C.pri:(i===11?'#D9DED4':C.tint),
+      dataLabels:i===9?{enabled:true,format:'146',style:{color:C.on,fontSize:'10px',fontWeight:'500',textOutline:'none'}}:(i===11?{enabled:true,format:'进行中',style:{color:C.onV,fontSize:'9px',fontWeight:'400',textOutline:'none'}}:undefined)}))},
+    {type:'spline',name:'卡路里',yAxis:1,data:YC,color:C.ter,lineWidth:2,marker:{radius:2.5,fillColor:C.ter}}
+  ]});
+
+document.body.classList.add('live');
+</script>
+
+
+</body></html>

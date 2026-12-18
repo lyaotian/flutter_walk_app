@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_card">#F8FBF1</color>
+    <color name="widget_ink">#191D17</color>
+    <color name="widget_muted">#5D6559</color>
+    <color name="widget_divider">#DFE4D9</color>
+    <color name="widget_green">#3B6939</color>
+    <color name="widget_icon_on_green">#FFFFFF</color>
+    <color name="widget_pale">#BCF0B4</color>
+    <color name="widget_on_pale">#002204</color>
+    <color name="widget_live_bg">#FFDEDA</color>
+    <color name="widget_live_text">#5A1716</color>
+    <color name="widget_dot">#BA1A1A</color>
+    <color name="widget_stop_bg">#F3E5E0</color>
+    <color name="widget_stop_text">#642D25</color>
+</resources>

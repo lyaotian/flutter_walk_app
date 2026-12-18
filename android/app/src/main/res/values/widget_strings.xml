@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_wide_name">步行记录 · 宽版</string>
+    <string name="widget_small_name">步行记录 · 紧凑版</string>
+    <string name="widget_wide_description">今日距离和次数，一键开始、暂停或结束步行</string>
+    <string name="widget_small_description">今日步行距离，一键开始或暂停</string>
+
+    <string name="widget_brand">步行记录</string>
+    <string name="widget_sub_idle">今日活动概览</string>
+    <string name="widget_sub_recording">正在记录</string>
+    <string name="widget_sub_recording_gps">正在记录 · GPS %1$s</string>
+    <string name="widget_sub_paused">已暂停</string>
+    <string name="widget_sub_stale">记录已中断 · 点按打开 App</string>
+
+    <string name="widget_hint_today">今天已走</string>
+    <string name="widget_hint_live">本次距离</string>
+    <string name="widget_unit_km">km</string>
+    <string name="widget_recording">记录中</string>
+    <string name="widget_paused">已暂停</string>
+
+    <string name="widget_count_value">%1$d 次</string>
+    <string name="widget_label_count">步行记录</string>
+    <string name="widget_label_duration">累计时长</string>
+    <string name="widget_label_last">最近一次</string>
+    <string name="widget_label_time">时长</string>
+    <string name="widget_label_speed">当前速度</string>
+    <string name="widget_speed_value">%1$s km/h</string>
+
+    <string name="widget_pause">暂停</string>
+    <string name="widget_resume">继续</string>
+    <string name="widget_stop">结束</string>
+    <string name="widget_start">开始步行</string>
+
+    <string name="widget_small_today">今日步行</string>
+    <string name="widget_small_count">已记录 %1$d 次</string>
+</resources>
